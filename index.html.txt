@@ -1,0 +1,749 @@
+
+html_code = '''<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pramodya Dilrangi - Social Impact & Community</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar" id="navbar">
+        <div class="nav-container">
+            <a href="#" class="logo">
+                <span class="logo-icon"><i class="fas fa-heart"></i></span>
+                <span class="logo-text">Pramodya</span>
+            </a>
+            <ul class="nav-links" id="navLinks">
+                <li><a href="#home" class="nav-link active">Home</a></li>
+                <li><a href="#about" class="nav-link">About</a></li>
+                <li><a href="#projects" class="nav-link">Projects</a></li>
+                <li><a href="#impact" class="nav-link">Impact</a></li>
+                <li><a href="#gallery" class="nav-link">Gallery</a></li>
+                <li><a href="#skills" class="nav-link">Skills</a></li>
+                <li><a href="#contact" class="nav-link">Contact</a></li>
+            </ul>
+            <div class="nav-actions">
+                <button class="theme-toggle" id="themeToggle" aria-label="Toggle dark mode">
+                    <i class="fas fa-moon"></i>
+                </button>
+                <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Toggle menu">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="hero-bg">
+            <div class="hero-shape shape-1"></div>
+            <div class="hero-shape shape-2"></div>
+            <div class="hero-shape shape-3"></div>
+        </div>
+        <div class="hero-content">
+            <div class="hero-text">
+                <div class="hero-badge">
+                    <i class="fas fa-star"></i>
+                    <span>Social Impact Leader</span>
+                </div>
+                <h1 class="hero-title">
+                    <span class="title-line">Pramodya</span>
+                    <span class="title-line highlight">Dilrangi</span>
+                </h1>
+                <p class="hero-subtitle">Passionate About Social Impact & Community Development</p>
+                <p class="hero-desc">Dedicated to creating meaningful change through community engagement, volunteer leadership, and sustainable social initiatives.</p>
+                <div class="hero-buttons">
+                    <a href="#projects" class="btn btn-primary">
+                        <span>Explore My Work</span>
+                        <i class="fas fa-arrow-right"></i>
+                    </a>
+                    <a href="#contact" class="btn btn-outline">
+                        <span>Get In Touch</span>
+                    </a>
+                </div>
+                <div class="hero-social">
+                    <a href="#" class="social-link" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#" class="social-link" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+                    <a href="#" class="social-link" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+                    <a href="#" class="social-link" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                </div>
+            </div>
+            <div class="hero-image">
+                <div class="image-frame">
+                    <div class="image-wrapper">
+                        <img src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?w=600&h=750&fit=crop&crop=face" alt="Pramodya Dilrangi" class="profile-img">
+                    </div>
+                    <div class="floating-card card-1">
+                        <i class="fas fa-users"></i>
+                        <div>
+                            <span class="card-number">500+</span>
+                            <span class="card-label">Lives Impacted</span>
+                        </div>
+                    </div>
+                    <div class="floating-card card-2">
+                        <i class="fas fa-hand-holding-heart"></i>
+                        <div>
+                            <span class="card-number">30+</span>
+                            <span class="card-label">Projects Led</span>
+                        </div>
+                    </div>
+                    <div class="floating-card card-3">
+                        <i class="fas fa-award"></i>
+                        <div>
+                            <span class="card-number">12</span>
+                            <span class="card-label">Awards Won</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="scroll-indicator">
+            <div class="mouse">
+                <div class="wheel"></div>
+            </div>
+            <span>Scroll to explore</span>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section class="about section" id="about">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-tag">About Me</span>
+                <h2 class="section-title">Driven by Purpose,<br>Powered by Community</h2>
+                <p class="section-desc">A passionate advocate for social change and community empowerment</p>
+            </div>
+            <div class="about-content">
+                <div class="about-image">
+                    <div class="about-img-wrapper">
+                        <img src="https://images.unsplash.com/photo-1551836022-d5d88e9218df?w=500&h=650&fit=crop" alt="Community work" class="about-img">
+                        <div class="experience-badge">
+                            <span class="exp-number">5+</span>
+                            <span class="exp-text">Years of<br>Experience</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="about-text">
+                    <h3>Building Bridges, Creating Change</h3>
+                    <p>Hello! I'm Pramodya Dilrangi, a dedicated social activist and community leader committed to making a tangible difference in people's lives. My journey in social service began with a simple belief: that collective action can transform communities.</p>
+                    <p>Over the years, I have led numerous initiatives focused on education, environmental sustainability, youth empowerment, and community welfare. I believe in the power of grassroots movements and the incredible potential of every individual to contribute to positive change.</p>
+                    <div class="about-values">
+                        <div class="value-item">
+                            <div class="value-icon"><i class="fas fa-bullseye"></i></div>
+                            <div class="value-content">
+                                <h4>Mission</h4>
+                                <p>To empower communities through sustainable development and inclusive leadership.</p>
+                            </div>
+                        </div>
+                        <div class="value-item">
+                            <div class="value-icon"><i class="fas fa-eye"></i></div>
+                            <div class="value-content">
+                                <h4>Vision</h4>
+                                <p>A world where every community thrives with equal opportunities and shared prosperity.</p>
+                            </div>
+                        </div>
+                    </div>
+                    <a href="#contact" class="btn btn-primary">
+                        <span>Work With Me</span>
+                        <i class="fas fa-arrow-right"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Projects Section -->
+    <section class="projects section" id="projects">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-tag">My Projects</span>
+                <h2 class="section-title">Social Activities<br>& Community Projects</h2>
+                <p class="section-desc">Initiatives that have made a real difference in communities</p>
+            </div>
+            <div class="projects-grid">
+                <div class="project-card">
+                    <div class="project-image">
+                        <img src="https://images.unsplash.com/photo-1497486751825-1233686d5d80?w=600&h=400&fit=crop" alt="Youth Education Program">
+                        <div class="project-overlay">
+                            <button class="project-btn"><i class="fas fa-arrow-right"></i></button>
+                        </div>
+                    </div>
+                    <div class="project-content">
+                        <div class="project-meta">
+                            <span class="project-date"><i class="fas fa-calendar"></i> 2023 - Present</span>
+                            <span class="project-tag">Education</span>
+                        </div>
+                        <h3>Youth Education Program</h3>
+                        <p>Providing free tutoring and educational resources to underprivileged children, helping 200+ students improve their academic performance.</p>
+                        <div class="project-stats">
+                            <span><i class="fas fa-users"></i> 200+ Students</span>
+                            <span><i class="fas fa-map-marker-alt"></i> 5 Communities</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="project-card">
+                    <div class="project-image">
+                        <img src="https://images.unsplash.com/photo-1542601906990-b4d3fb778b09?w=600&h=400&fit=crop" alt="Green Earth Initiative">
+                        <div class="project-overlay">
+                            <button class="project-btn"><i class="fas fa-arrow-right"></i></button>
+                        </div>
+                    </div>
+                    <div class="project-content">
+                        <div class="project-meta">
+                            <span class="project-date"><i class="fas fa-calendar"></i> 2022 - Present</span>
+                            <span class="project-tag">Environment</span>
+                        </div>
+                        <h3>Green Earth Initiative</h3>
+                        <p>Organized tree planting drives, waste management workshops, and environmental awareness campaigns across local neighborhoods.</p>
+                        <div class="project-stats">
+                            <span><i class="fas fa-tree"></i> 1,500+ Trees</span>
+                            <span><i class="fas fa-recycle"></i> 50+ Workshops</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="project-card">
+                    <div class="project-image">
+                        <img src="https://images.unsplash.com/photo-1593113598332-cd288d649433?w=600&h=400&fit=crop" alt="Community Food Drive">
+                        <div class="project-overlay">
+                            <button class="project-btn"><i class="fas fa-arrow-right"></i></button>
+                        </div>
+                    </div>
+                    <div class="project-content">
+                        <div class="project-meta">
+                            <span class="project-date"><i class="fas fa-calendar"></i> 2021 - Present</span>
+                            <span class="project-tag">Welfare</span>
+                        </div>
+                        <h3>Community Food Drive</h3>
+                        <p>Monthly food distribution events serving vulnerable families, ensuring no one in the community goes hungry.</p>
+                        <div class="project-stats">
+                            <span><i class="fas fa-utensils"></i> 5,000+ Meals</span>
+                            <span><i class="fas fa-home"></i> 300+ Families</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="project-card">
+                    <div class="project-image">
+                        <img src="https://images.unsplash.com/photo-1576091160550-2173dba999ef?w=600&h=400&fit=crop" alt="Health Awareness Campaign">
+                        <div class="project-overlay">
+                            <button class="project-btn"><i class="fas fa-arrow-right"></i></button>
+                        </div>
+                    </div>
+                    <div class="project-content">
+                        <div class="project-meta">
+                            <span class="project-date"><i class="fas fa-calendar"></i> 2023</span>
+                            <span class="project-tag">Health</span>
+                        </div>
+                        <h3>Health Awareness Campaign</h3>
+                        <p>Conducted health screenings, mental health workshops, and wellness programs for community members of all ages.</p>
+                        <div class="project-stats">
+                            <span><i class="fas fa-heartbeat"></i> 1,000+ Screened</span>
+                            <span><i class="fas fa-brain"></i> 25 Workshops</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="project-card">
+                    <div class="project-image">
+                        <img src="https://images.unsplash.com/photo-1529390079861-591f7e1e37f8?w=600&h=400&fit=crop" alt="Women Empowerment">
+                        <div class="project-overlay">
+                            <button class="project-btn"><i class="fas fa-arrow-right"></i></button>
+                        </div>
+                    </div>
+                    <div class="project-content">
+                        <div class="project-meta">
+                            <span class="project-date"><i class="fas fa-calendar"></i> 2022 - 2024</span>
+                            <span class="project-tag">Empowerment</span>
+                        </div>
+                        <h3>Women Empowerment Network</h3>
+                        <p>Skill development workshops, mentorship programs, and entrepreneurship support for women in underserved communities.</p>
+                        <div class="project-stats">
+                            <span><i class="fas fa-female"></i> 150+ Women</span>
+                            <span><i class="fas fa-briefcase"></i> 30 Businesses</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="project-card">
+                    <div class="project-image">
+                        <img src="https://images.unsplash.com/photo-1503676260728-1c00da094a0b?w=600&h=400&fit=crop" alt="Disaster Relief">
+                        <div class="project-overlay">
+                            <button class="project-btn"><i class="fas fa-arrow-right"></i></button>
+                        </div>
+                    </div>
+                    <div class="project-content">
+                        <div class="project-meta">
+                            <span class="project-date"><i class="fas fa-calendar"></i> 2024</span>
+                            <span class="project-tag">Relief</span>
+                        </div>
+                        <h3>Disaster Relief Operations</h3>
+                        <p>Rapid response team providing emergency supplies, shelter, and support to communities affected by natural disasters.</p>
+                        <div class="project-stats">
+                            <span><i class="fas fa-hands-helping"></i> 500+ Helped</span>
+                            <span><i class="fas fa-truck"></i> 20+ Operations</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Impact Section -->
+    <section class="impact section" id="impact">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-tag">Our Impact</span>
+                <h2 class="section-title">Numbers That<br>Tell Our Story</h2>
+                <p class="section-desc">Measurable outcomes from years of dedicated community service</p>
+            </div>
+            <div class="impact-grid">
+                <div class="impact-card">
+                    <div class="impact-icon">
+                        <i class="fas fa-users"></i>
+                    </div>
+                    <div class="impact-number" data-target="5000">0</div>
+                    <div class="impact-label">People Helped</div>
+                    <div class="impact-bar">
+                        <div class="impact-progress" style="width: 85%"></div>
+                    </div>
+                </div>
+                <div class="impact-card">
+                    <div class="impact-icon">
+                        <i class="fas fa-calendar-check"></i>
+                    </div>
+                    <div class="impact-number" data-target="120">0</div>
+                    <div class="impact-label">Events Organized</div>
+                    <div class="impact-bar">
+                        <div class="impact-progress" style="width: 75%"></div>
+                    </div>
+                </div>
+                <div class="impact-card">
+                    <div class="impact-icon">
+                        <i class="fas fa-hand-holding-heart"></i>
+                    </div>
+                    <div class="impact-number" data-target="35">0</div>
+                    <div class="impact-label">Projects Completed</div>
+                    <div class="impact-bar">
+                        <div class="impact-progress" style="width: 90%"></div>
+                    </div>
+                </div>
+                <div class="impact-card">
+                    <div class="impact-icon">
+                        <i class="fas fa-user-friends"></i>
+                    </div>
+                    <div class="impact-number" data-target="250">0</div>
+                    <div class="impact-label">Volunteers Mobilized</div>
+                    <div class="impact-bar">
+                        <div class="impact-progress" style="width: 70%"></div>
+                    </div>
+                </div>
+                <div class="impact-card">
+                    <div class="impact-icon">
+                        <i class="fas fa-award"></i>
+                    </div>
+                    <div class="impact-number" data-target="15">0</div>
+                    <div class="impact-label">Awards Received</div>
+                    <div class="impact-bar">
+                        <div class="impact-progress" style="width: 60%"></div>
+                    </div>
+                </div>
+                <div class="impact-card">
+                    <div class="impact-icon">
+                        <i class="fas fa-globe-asia"></i>
+                    </div>
+                    <div class="impact-number" data-target="12">0</div>
+                    <div class="impact-label">Communities Served</div>
+                    <div class="impact-bar">
+                        <div class="impact-progress" style="width: 80%"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Gallery Section -->
+    <section class="gallery section" id="gallery">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-tag">Gallery</span>
+                <h2 class="section-title">Moments of<br>Impact</h2>
+                <p class="section-desc">Capturing the journey of community service and social change</p>
+            </div>
+            <div class="gallery-grid">
+                <div class="gallery-item large">
+                    <img src="https://images.unsplash.com/photo-1488521787991-ed7bbaae773c?w=800&h=600&fit=crop" alt="Community gathering">
+                    <div class="gallery-overlay">
+                        <div class="gallery-info">
+                            <h4>Community Gathering</h4>
+                            <p>Annual community meetup bringing together 300+ residents</p>
+                        </div>
+                        <button class="gallery-zoom"><i class="fas fa-expand"></i></button>
+                    </div>
+                </div>
+                <div class="gallery-item">
+                    <img src="https://images.unsplash.com/photo-1559027615-cd4628902d4a?w=400&h=300&fit=crop" alt="Volunteer work">
+                    <div class="gallery-overlay">
+                        <div class="gallery-info">
+                            <h4>Volunteer Day</h4>
+                            <p>Team building and service</p>
+                        </div>
+                        <button class="gallery-zoom"><i class="fas fa-expand"></i></button>
+                    </div>
+                </div>
+                <div class="gallery-item">
+                    <img src="https://images.unsplash.com/photo-1469571486292-0ba58a3f068b?w=400&h=300&fit=crop" alt="Education program">
+                    <div class="gallery-overlay">
+                        <div class="gallery-info">
+                            <h4>Education Program</h4>
+                            <p>Teaching the next generation</p>
+                        </div>
+                        <button class="gallery-zoom"><i class="fas fa-expand"></i></button>
+                    </div>
+                </div>
+                <div class="gallery-item">
+                    <img src="https://images.unsplash.com/photo-1531206715517-5c0ba140b2b8?w=400&h=300&fit=crop" alt="Team meeting">
+                    <div class="gallery-overlay">
+                        <div class="gallery-info">
+                            <h4>Planning Session</h4>
+                            <p>Strategic community planning</p>
+                        </div>
+                        <button class="gallery-zoom"><i class="fas fa-expand"></i></button>
+                    </div>
+                </div>
+                <div class="gallery-item">
+                    <img src="https://images.unsplash.com/photo-1559027615-cd4628902d4a?w=400&h=300&fit=crop" alt="Food distribution">
+                    <div class="gallery-overlay">
+                        <div class="gallery-info">
+                            <h4>Food Distribution</h4>
+                            <p>Serving the community</p>
+                        </div>
+                        <button class="gallery-zoom"><i class="fas fa-expand"></i></button>
+                    </div>
+                </div>
+                <div class="gallery-item wide">
+                    <img src="https://images.unsplash.com/photo-1529156069898-49953e39b3ac?w=800&h=400&fit=crop" alt="Group photo">
+                    <div class="gallery-overlay">
+                        <div class="gallery-info">
+                            <h4>Team Celebration</h4>
+                            <p>Celebrating our achievements together</p>
+                        </div>
+                        <button class="gallery-zoom"><i class="fas fa-expand"></i></button>
+                    </div>
+                </div>
+                <div class="gallery-item">
+                    <img src="https://images.unsplash.com/photo-1559027615-cd4628902d4a?w=400&h=300&fit=crop" alt="Tree planting">
+                    <div class="gallery-overlay">
+                        <div class="gallery-info">
+                            <h4>Tree Planting</h4>
+                            <p>Green Earth Initiative</p>
+                        </div>
+                        <button class="gallery-zoom"><i class="fas fa-expand"></i></button>
+                    </div>
+                </div>
+                <div class="gallery-item">
+                    <img src="https://images.unsplash.com/photo-1577896851231-70ef18881754?w=400&h=300&fit=crop" alt="Workshop">
+                    <div class="gallery-overlay">
+                        <div class="gallery-info">
+                            <h4>Skills Workshop</h4>
+                            <p>Empowering through education</p>
+                        </div>
+                        <button class="gallery-zoom"><i class="fas fa-expand"></i></button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Lightbox -->
+    <div class="lightbox" id="lightbox">
+        <button class="lightbox-close" id="lightboxClose"><i class="fas fa-times"></i></button>
+        <button class="lightbox-nav lightbox-prev" id="lightboxPrev"><i class="fas fa-chevron-left"></i></button>
+        <button class="lightbox-nav lightbox-next" id="lightboxNext"><i class="fas fa-chevron-right"></i></button>
+        <div class="lightbox-content">
+            <img src="" alt="Gallery image" id="lightboxImg">
+            <div class="lightbox-caption" id="lightboxCaption"></div>
+        </div>
+    </div>
+
+    <!-- Skills Section -->
+    <section class="skills section" id="skills">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-tag">My Skills</span>
+                <h2 class="section-title">Strengths &<br>Capabilities</h2>
+                <p class="section-desc">Core competencies that drive successful community initiatives</p>
+            </div>
+            <div class="skills-content">
+                <div class="skills-main">
+                    <div class="skill-card">
+                        <div class="skill-header">
+                            <div class="skill-icon"><i class="fas fa-comments"></i></div>
+                            <div class="skill-info">
+                                <h4>Communication</h4>
+                                <span class="skill-percent">95%</span>
+                            </div>
+                        </div>
+                        <div class="skill-bar">
+                            <div class="skill-progress" data-width="95%"></div>
+                        </div>
+                        <p>Effective public speaking, interpersonal communication, and community outreach.</p>
+                    </div>
+                    <div class="skill-card">
+                        <div class="skill-header">
+                            <div class="skill-icon"><i class="fas fa-chess-king"></i></div>
+                            <div class="skill-info">
+                                <h4>Leadership</h4>
+                                <span class="skill-percent">92%</span>
+                            </div>
+                        </div>
+                        <div class="skill-bar">
+                            <div class="skill-progress" data-width="92%"></div>
+                        </div>
+                        <p>Leading diverse teams, strategic planning, and inspiring collective action.</p>
+                    </div>
+                    <div class="skill-card">
+                        <div class="skill-header">
+                            <div class="skill-icon"><i class="fas fa-people-group"></i></div>
+                            <div class="skill-info">
+                                <h4>Teamwork</h4>
+                                <span class="skill-percent">90%</span>
+                            </div>
+                        </div>
+                        <div class="skill-bar">
+                            <div class="skill-progress" data-width="90%"></div>
+                        </div>
+                        <p>Collaborative problem-solving, conflict resolution, and team coordination.</p>
+                    </div>
+                    <div class="skill-card">
+                        <div class="skill-header">
+                            <div class="skill-icon"><i class="fas fa-calendar-days"></i></div>
+                            <div class="skill-info">
+                                <h4>Event Organizing</h4>
+                                <span class="skill-percent">88%</span>
+                            </div>
+                        </div>
+                        <div class="skill-bar">
+                            <div class="skill-progress" data-width="88%"></div>
+                        </div>
+                        <p>Planning and executing large-scale community events and programs.</p>
+                    </div>
+                    <div class="skill-card">
+                        <div class="skill-header">
+                            <div class="skill-icon"><i class="fas fa-lightbulb"></i></div>
+                            <div class="skill-info">
+                                <h4>Problem Solving</h4>
+                                <span class="skill-percent">87%</span>
+                            </div>
+                        </div>
+                        <div class="skill-bar">
+                            <div class="skill-progress" data-width="87%"></div>
+                        </div>
+                        <p>Analytical thinking, creative solutions, and resource management.</p>
+                    </div>
+                    <div class="skill-card">
+                        <div class="skill-header">
+                            <div class="skill-icon"><i class="fas fa-handshake"></i></div>
+                            <div class="skill-info">
+                                <h4>Networking</h4>
+                                <span class="skill-percent">85%</span>
+                            </div>
+                        </div>
+                        <div class="skill-bar">
+                            <div class="skill-progress" data-width="85%"></div>
+                        </div>
+                        <p>Building partnerships, stakeholder engagement, and community relations.</p>
+                    </div>
+                </div>
+                <div class="skills-visual">
+                    <div class="skills-radar">
+                        <div class="radar-container">
+                            <svg viewBox="0 0 300 300" class="radar-svg">
+                                <polygon class="radar-grid" points="150,30 260,90 260,210 150,270 40,210 40,90"/>
+                                <polygon class="radar-grid" points="150,60 230,105 230,195 150,240 70,195 70,105"/>
+                                <polygon class="radar-grid" points="150,90 200,120 200,180 150,210 100,180 100,120"/>
+                                <polygon class="radar-grid" points="150,120 170,135 170,165 150,180 130,165 130,135"/>
+                                <line class="radar-axis" x1="150" y1="30" x2="150" y2="270"/>
+                                <line class="radar-axis" x1="40" y1="90" x2="260" y2="210"/>
+                                <line class="radar-axis" x1="260" y1="90" x2="40" y2="210"/>
+                                <polygon class="radar-fill" points="150,42 248,96 248,204 150,258 52,204 52,96"/>
+                                <circle class="radar-point" cx="150" cy="42" r="4"/>
+                                <circle class="radar-point" cx="248" cy="96" r="4"/>
+                                <circle class="radar-point" cx="248" cy="204" r="4"/>
+                                <circle class="radar-point" cx="150" cy="258" r="4"/>
+                                <circle class="radar-point" cx="52" cy="204" r="4"/>
+                                <circle class="radar-point" cx="52" cy="96" r="4"/>
+                            </svg>
+                            <div class="radar-labels">
+                                <span class="radar-label" style="top: 5%; left: 50%;">Communication</span>
+                                <span class="radar-label" style="top: 25%; right: 0%;">Leadership</span>
+                                <span class="radar-label" style="bottom: 25%; right: 0%;">Teamwork</span>
+                                <span class="radar-label" style="bottom: 5%; left: 50%;">Events</span>
+                                <span class="radar-label" style="bottom: 25%; left: 0%;">Problem Solving</span>
+                                <span class="radar-label" style="top: 25%; left: 0%;">Networking</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section class="contact section" id="contact">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-tag">Contact</span>
+                <h2 class="section-title">Let's Work<br>Together</h2>
+                <p class="section-desc">Have a project in mind? Let's create impact together.</p>
+            </div>
+            <div class="contact-content">
+                <div class="contact-info">
+                    <div class="contact-card">
+                        <div class="contact-icon"><i class="fas fa-envelope"></i></div>
+                        <div class="contact-details">
+                            <h4>Email</h4>
+                            <p>pramodya@example.com</p>
+                        </div>
+                    </div>
+                    <div class="contact-card">
+                        <div class="contact-icon"><i class="fas fa-phone"></i></div>
+                        <div class="contact-details">
+                            <h4>Phone</h4>
+                            <p>+1 (555) 123-4567</p>
+                        </div>
+                    </div>
+                    <div class="contact-card">
+                        <div class="contact-icon"><i class="fas fa-location-dot"></i></div>
+                        <div class="contact-details">
+                            <h4>Location</h4>
+                            <p>Colombo, Sri Lanka</p>
+                        </div>
+                    </div>
+                    <div class="contact-social">
+                        <h4>Follow Me</h4>
+                        <div class="social-links">
+                            <a href="#" class="social-link" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+                            <a href="#" class="social-link" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+                            <a href="#" class="social-link" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+                            <a href="#" class="social-link" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                            <a href="#" class="social-link" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
+                        </div>
+                    </div>
+                </div>
+                <div class="contact-form-wrapper">
+                    <form class="contact-form" id="contactForm">
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="name">Your Name</label>
+                                <input type="text" id="name" name="name" placeholder="John Doe" required>
+                                <i class="fas fa-user"></i>
+                            </div>
+                            <div class="form-group">
+                                <label for="email">Your Email</label>
+                                <input type="email" id="email" name="email" placeholder="john@example.com" required>
+                                <i class="fas fa-envelope"></i>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label for="subject">Subject</label>
+                            <input type="text" id="subject" name="subject" placeholder="Project Collaboration">
+                            <i class="fas fa-tag"></i>
+                        </div>
+                        <div class="form-group">
+                            <label for="message">Your Message</label>
+                            <textarea id="message" name="message" rows="5" placeholder="Tell me about your project..." required></textarea>
+                            <i class="fas fa-message"></i>
+                        </div>
+                        <button type="submit" class="btn btn-primary btn-full">
+                            <span>Send Message</span>
+                            <i class="fas fa-paper-plane"></i>
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-top">
+            <div class="container">
+                <div class="footer-content">
+                    <div class="footer-brand">
+                        <a href="#" class="footer-logo">
+                            <span class="logo-icon"><i class="fas fa-heart"></i></span>
+                            <span class="logo-text">Pramodya</span>
+                        </a>
+                        <p>Dedicated to creating meaningful change through community engagement and social impact initiatives.</p>
+                        <div class="footer-social">
+                            <a href="#" class="social-link" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+                            <a href="#" class="social-link" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+                            <a href="#" class="social-link" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+                            <a href="#" class="social-link" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                        </div>
+                    </div>
+                    <div class="footer-links">
+                        <h4>Quick Links</h4>
+                        <ul>
+                            <li><a href="#home">Home</a></li>
+                            <li><a href="#about">About</a></li>
+                            <li><a href="#projects">Projects</a></li>
+                            <li><a href="#impact">Impact</a></li>
+                            <li><a href="#gallery">Gallery</a></li>
+                            <li><a href="#contact">Contact</a></li>
+                        </ul>
+                    </div>
+                    <div class="footer-links">
+                        <h4>Services</h4>
+                        <ul>
+                            <li><a href="#">Community Development</a></li>
+                            <li><a href="#">Event Management</a></li>
+                            <li><a href="#">Youth Programs</a></li>
+                            <li><a href="#">Volunteer Training</a></li>
+                            <li><a href="#">Social Consulting</a></li>
+                        </ul>
+                    </div>
+                    <div class="footer-newsletter">
+                        <h4>Newsletter</h4>
+                        <p>Subscribe to stay updated with our latest projects and community news.</p>
+                        <form class="newsletter-form" id="newsletterForm">
+                            <input type="email" placeholder="Your email address" required>
+                            <button type="submit"><i class="fas fa-arrow-right"></i></button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <div class="container">
+                <p>&copy; 2024 Pramodya Dilrangi. All rights reserved.</p>
+                <p>Made with <i class="fas fa-heart"></i> for the community</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Back to Top -->
+    <button class="back-to-top" id="backToTop" aria-label="Back to top">
+        <i class="fas fa-arrow-up"></i>
+    </button>
+
+    <!-- Toast Notification -->
+    <div class="toast" id="toast">
+        <div class="toast-icon"><i class="fas fa-check-circle"></i></div>
+        <div class="toast-message">Message sent successfully!</div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>'''
+
+with open('/mnt/agents/output/index.html', 'w', encoding='utf-8') as f:
+    f.write(html_code)
+
+print("index.html created successfully!")
+print(f"File size: {len(html_code)} characters")
