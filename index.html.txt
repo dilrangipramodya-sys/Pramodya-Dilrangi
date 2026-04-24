@@ -9,14 +9,15 @@ html_content = '''<!DOCTYPE html>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <style>
         :root {
-            --primary: #0a192f;
-            --secondary: #112240;
-            --accent: #c5a065;
-            --accent-light: #e8d5a3;
-            --text-primary: #e6f1ff;
-            --text-secondary: #8892b0;
-            --white: #ffffff;
-            --transition: all 0.3s cubic-bezier(0.645, 0.045, 0.355, 1);
+            --primary-dark: #0a1628;
+            --secondary-dark: #0f1f3a;
+            --accent-gold: #d4af37;
+            --accent-gold-light: #f4d03f;
+            --text-white: #ffffff;
+            --text-light: #e8e8e8;
+            --text-muted: #a0aec0;
+            --bg-card: rgba(255, 255, 255, 0.05);
+            --border-gold: rgba(212, 175, 55, 0.3);
         }
 
         * {
@@ -31,83 +32,79 @@ html_content = '''<!DOCTYPE html>
 
         body {
             font-family: 'Poppins', sans-serif;
-            background-color: var(--primary);
-            color: var(--text-primary);
-            line-height: 1.6;
+            background: linear-gradient(135deg, var(--primary-dark) 0%, var(--secondary-dark) 100%);
+            color: var(--text-light);
             overflow-x: hidden;
+            line-height: 1.6;
         }
 
         /* Navigation */
         .navbar {
-            position: fixed;
+            position: sticky;
             top: 0;
-            width: 100%;
-            padding: 20px 50px;
+            z-index: 1000;
+            background: rgba(10, 22, 40, 0.95);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid var(--border-gold);
+            padding: 1rem 0;
+        }
+
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
             display: flex;
             justify-content: space-between;
             align-items: center;
-            z-index: 1000;
-            background: rgba(10, 25, 47, 0.95);
-            backdrop-filter: blur(10px);
-            border-bottom: 1px solid rgba(197, 160, 101, 0.1);
-            transition: var(--transition);
-        }
-
-        .navbar.scrolled {
-            padding: 15px 50px;
-            box-shadow: 0 10px 30px -10px rgba(2, 12, 27, 0.7);
         }
 
         .logo {
             font-family: 'Montserrat', sans-serif;
             font-size: 1.5rem;
             font-weight: 700;
-            color: var(--accent);
+            color: var(--accent-gold);
             text-decoration: none;
-            letter-spacing: 1px;
         }
 
         .nav-links {
             display: flex;
-            gap: 30px;
             list-style: none;
+            gap: 2rem;
         }
 
         .nav-links a {
-            color: var(--text-primary);
+            color: var(--text-light);
             text-decoration: none;
-            font-size: 0.9rem;
             font-weight: 500;
+            font-size: 0.95rem;
+            transition: color 0.3s ease;
             position: relative;
-            padding: 5px 0;
-            transition: var(--transition);
         }
 
         .nav-links a::after {
             content: '';
             position: absolute;
-            bottom: 0;
+            bottom: -5px;
             left: 0;
             width: 0;
             height: 2px;
-            background: var(--accent);
-            transition: var(--transition);
-        }
-
-        .nav-links a:hover::after,
-        .nav-links a.active::after {
-            width: 100%;
+            background: var(--accent-gold);
+            transition: width 0.3s ease;
         }
 
         .nav-links a:hover {
-            color: var(--accent);
+            color: var(--accent-gold);
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
         }
 
         .mobile-menu-btn {
             display: none;
             background: none;
             border: none;
-            color: var(--accent);
+            color: var(--accent-gold);
             font-size: 1.5rem;
             cursor: pointer;
         }
@@ -118,662 +115,97 @@ html_content = '''<!DOCTYPE html>
             display: flex;
             align-items: center;
             justify-content: center;
+            text-align: center;
+            padding: 2rem;
+            background: linear-gradient(135deg, rgba(10, 22, 40, 0.9) 0%, rgba(15, 31, 58, 0.9) 100%),
+                        url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><circle cx="50" cy="50" r="1" fill="rgba(212,175,55,0.1)"/></svg>');
+            background-size: cover, 50px 50px;
             position: relative;
-            padding: 100px 50px 50px;
-            background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 50%, #0a192f 100%);
             overflow: hidden;
         }
 
         .hero::before {
             content: '';
             position: absolute;
-            top: 0;
-            left: 0;
-            right: 0;
-            bottom: 0;
-            background: 
-                radial-gradient(circle at 20% 50%, rgba(197, 160, 101, 0.05) 0%, transparent 50%),
-                radial-gradient(circle at 80% 80%, rgba(197, 160, 101, 0.03) 0%, transparent 50%);
-            pointer-events: none;
-        }
-
-        .hero-content {
-            text-align: center;
-            max-width: 900px;
-            z-index: 1;
-            animation: fadeInUp 1s ease-out;
-        }
-
-        .hero-greeting {
-            color: var(--accent);
-            font-family: 'Montserrat', sans-serif;
-            font-size: 1.1rem;
-            font-weight: 500;
-            margin-bottom: 20px;
-            letter-spacing: 3px;
-            text-transform: uppercase;
-        }
-
-        .hero-name {
-            font-family: 'Montserrat', sans-serif;
-            font-size: clamp(2.5rem, 5vw, 4.5rem);
-            font-weight: 700;
-            color: var(--white);
-            margin-bottom: 15px;
-            line-height: 1.1;
-        }
-
-        .hero-name span {
-            color: var(--accent);
-        }
-
-        .hero-tagline {
-            font-size: clamp(1rem, 2vw, 1.3rem);
-            color: var(--text-secondary);
-            margin-bottom: 30px;
-            font-weight: 400;
-        }
-
-        .hero-description {
-            font-size: 1.1rem;
-            color: var(--text-secondary);
-            max-width: 600px;
-            margin: 0 auto 40px;
-            line-height: 1.8;
-        }
-
-        .cta-button {
-            display: inline-block;
-            padding: 15px 35px;
-            background: transparent;
-            color: var(--accent);
-            border: 2px solid var(--accent);
-            border-radius: 4px;
-            font-size: 1rem;
-            font-weight: 600;
-            text-decoration: none;
-            cursor: pointer;
-            transition: var(--transition);
-            position: relative;
-            overflow: hidden;
-        }
-
-        .cta-button::before {
-            content: '';
-            position: absolute;
-            top: 0;
-            left: -100%;
-            width: 100%;
-            height: 100%;
-            background: var(--accent);
-            transition: var(--transition);
-            z-index: -1;
-        }
-
-        .cta-button:hover::before {
-            left: 0;
-        }
-
-        .cta-button:hover {
-            color: var(--primary);
-            transform: translateY(-3px);
-            box-shadow: 0 10px 30px -10px rgba(197, 160, 101, 0.3);
-        }
-
-        .scroll-indicator {
-            position: absolute;
-            bottom: 40px;
-            left: 50%;
-            transform: translateX(-50%);
-            animation: bounce 2s infinite;
-        }
-
-        .scroll-indicator i {
-            color: var(--accent);
-            font-size: 1.5rem;
-        }
-
-        /* Section Styles */
-        section {
-            padding: 100px 50px;
-            max-width: 1200px;
-            margin: 0 auto;
-        }
-
-        .section-title {
-            font-family: 'Montserrat', sans-serif;
-            font-size: clamp(1.8rem, 3vw, 2.5rem);
-            font-weight: 700;
-            color: var(--white);
-            margin-bottom: 15px;
-            display: flex;
-            align-items: center;
-            gap: 15px;
-        }
-
-        .section-title i {
-            color: var(--accent);
-            font-size: 1.5rem;
-        }
-
-        .section-subtitle {
-            color: var(--text-secondary);
-            font-size: 1rem;
-            margin-bottom: 50px;
-            padding-left: 45px;
-        }
-
-        .section-line {
-            width: 60px;
-            height: 3px;
-            background: var(--accent);
-            margin-bottom: 30px;
-            margin-left: 45px;
-        }
-
-        /* About Section */
-        .about {
-            background: var(--secondary);
-            border-radius: 10px;
-            padding: 60px;
-            margin-top: 20px;
-            border: 1px solid rgba(197, 160, 101, 0.1);
-        }
-
-        .about-content {
-            display: grid;
-            grid-template-columns: 1fr 2fr;
-            gap: 50px;
-            align-items: start;
-        }
-
-        .about-image {
-            position: relative;
-        }
-
-        .about-image-placeholder {
-            width: 100%;
-            aspect-ratio: 3/4;
-            background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
-            border-radius: 10px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            border: 2px solid var(--accent);
-            position: relative;
-            overflow: hidden;
-        }
-
-        .about-image-placeholder::before {
-            content: '';
-            position: absolute;
-            top: 20px;
-            left: 20px;
-            right: -20px;
-            bottom: -20px;
-            border: 2px solid var(--accent);
-            border-radius: 10px;
-            z-index: -1;
-            opacity: 0.5;
-        }
-
-        .about-image-placeholder i {
-            font-size: 4rem;
-            color: var(--accent);
-            opacity: 0.5;
-        }
-
-        .about-text h3 {
-            font-family: 'Montserrat', sans-serif;
-            font-size: 1.5rem;
-            color: var(--accent);
-            margin-bottom: 20px;
-        }
-
-        .about-text p {
-            color: var(--text-secondary);
-            margin-bottom: 20px;
-            line-height: 1.8;
-        }
-
-        .traits {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 10px;
-            margin-top: 30px;
-        }
-
-        .trait-tag {
-            padding: 8px 20px;
-            background: rgba(197, 160, 101, 0.1);
-            border: 1px solid var(--accent);
-            border-radius: 20px;
-            color: var(--accent);
-            font-size: 0.85rem;
-            font-weight: 500;
-            transition: var(--transition);
-        }
-
-        .trait-tag:hover {
-            background: var(--accent);
-            color: var(--primary);
-            transform: translateY(-2px);
-        }
-
-        /* Timeline */
-        .timeline {
-            position: relative;
-            padding-left: 30px;
-        }
-
-        .timeline::before {
-            content: '';
-            position: absolute;
-            left: 0;
-            top: 0;
-            bottom: 0;
-            width: 2px;
-            background: linear-gradient(to bottom, var(--accent), transparent);
-        }
-
-        .timeline-year {
-            position: relative;
-            margin-bottom: 50px;
-        }
-
-        .timeline-year:last-child {
-            margin-bottom: 0;
-        }
-
-        .year-badge {
-            display: inline-block;
-            padding: 8px 25px;
-            background: var(--accent);
-            color: var(--primary);
-            font-family: 'Montserrat', sans-serif;
-            font-weight: 700;
-            font-size: 1.1rem;
-            border-radius: 4px;
-            margin-bottom: 20px;
-            position: relative;
-            left: -15px;
-        }
-
-        .year-badge::before {
-            content: '';
-            position: absolute;
-            left: -23px;
-            top: 50%;
-            transform: translateY(-50%);
-            width: 12px;
-            height: 12px;
-            background: var(--accent);
-            border-radius: 50%;
-            border: 3px solid var(--primary);
-        }
-
-        .achievement-list {
-            list-style: none;
-            padding-left: 20px;
-        }
-
-        .achievement-list li {
-            padding: 12px 20px;
-            margin-bottom: 10px;
-            background: rgba(17, 34, 64, 0.5);
-            border-left: 3px solid var(--accent);
-            border-radius: 0 8px 8px 0;
-            color: var(--text-secondary);
-            transition: var(--transition);
-            display: flex;
-            align-items: center;
-            gap: 12px;
-        }
-
-        .achievement-list li:hover {
-            background: rgba(197, 160, 101, 0.1);
-            transform: translateX(5px);
-            color: var(--text-primary);
-        }
-
-        .achievement-list li i {
-            color: var(--accent);
-            font-size: 0.9rem;
-        }
-
-        .achievement-list li .place {
-            color: var(--accent);
-            font-weight: 600;
-            margin-left: auto;
-            font-size: 0.85rem;
-            white-space: nowrap;
-        }
-
-        /* Leadership Cards */
-        .leadership-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-            gap: 25px;
-        }
-
-        .leadership-card {
-            background: var(--secondary);
-            border: 1px solid rgba(197, 160, 101, 0.1);
-            border-radius: 10px;
-            padding: 35px 30px;
-            text-align: center;
-            transition: var(--transition);
-            position: relative;
-            overflow: hidden;
-        }
-
-        .leadership-card::before {
-            content: '';
-            position: absolute;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 3px;
-            background: var(--accent);
-            transform: scaleX(0);
-            transition: var(--transition);
-        }
-
-        .leadership-card:hover::before {
-            transform: scaleX(1);
-        }
-
-        .leadership-card:hover {
-            transform: translateY(-5px);
-            border-color: rgba(197, 160, 101, 0.3);
-            box-shadow: 0 20px 40px -15px rgba(2, 12, 27, 0.7);
-        }
-
-        .leadership-icon {
-            width: 70px;
-            height: 70px;
-            background: rgba(197, 160, 101, 0.1);
-            border-radius: 50%;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            margin: 0 auto 20px;
-            border: 2px solid var(--accent);
-            transition: var(--transition);
-        }
-
-        .leadership-card:hover .leadership-icon {
-            background: var(--accent);
-            transform: rotateY(360deg);
-        }
-
-        .leadership-icon i {
-            font-size: 1.8rem;
-            color: var(--accent);
-            transition: var(--transition);
-        }
-
-        .leadership-card:hover .leadership-icon i {
-            color: var(--primary);
-        }
-
-        .leadership-card h3 {
-            font-family: 'Montserrat', sans-serif;
-            font-size: 1.1rem;
-            color: var(--white);
-            margin-bottom: 10px;
-            font-weight: 600;
-        }
-
-        .leadership-card .years {
-            color: var(--accent);
-            font-size: 0.9rem;
-            font-weight: 500;
-        }
-
-        /* Awards */
-        .awards-container {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 20px;
-            justify-content: center;
-        }
-
-        .award-badge {
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            padding: 30px 25px;
-            background: var(--secondary);
-            border: 2px solid var(--accent);
-            border-radius: 15px;
-            min-width: 150px;
-            transition: var(--transition);
-            position: relative;
-            overflow: hidden;
-        }
-
-        .award-badge::after {
-            content: '';
-            position: absolute;
             top: -50%;
             left: -50%;
             width: 200%;
             height: 200%;
-            background: radial-gradient(circle, rgba(197, 160, 101, 0.1) 0%, transparent 70%);
-            opacity: 0;
-            transition: var(--transition);
+            background: radial-gradient(circle, rgba(212, 175, 55, 0.05) 0%, transparent 70%);
+            animation: rotate 30s linear infinite;
         }
 
-        .award-badge:hover::after {
-            opacity: 1;
+        @keyframes rotate {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
         }
 
-        .award-badge:hover {
-            transform: scale(1.05) translateY(-5px);
-            box-shadow: 0 15px 30px -10px rgba(197, 160, 101, 0.2);
+        .hero-content {
+            position: relative;
+            z-index: 1;
+            max-width: 800px;
         }
 
-        .award-icon {
-            font-size: 2.5rem;
-            color: var(--accent);
-            margin-bottom: 15px;
-        }
-
-        .award-name {
-            font-family: 'Montserrat', sans-serif;
-            font-weight: 600;
-            color: var(--white);
-            font-size: 1rem;
-            text-align: center;
-        }
-
-        /* Sports Section */
-        .sports-placeholder {
-            background: var(--secondary);
-            border: 2px dashed rgba(197, 160, 101, 0.3);
-            border-radius: 10px;
-            padding: 60px;
-            text-align: center;
-            color: var(--text-secondary);
-        }
-
-        .sports-placeholder i {
-            font-size: 3rem;
-            color: var(--accent);
-            margin-bottom: 20px;
-            opacity: 0.5;
-        }
-
-        .sports-placeholder h3 {
-            font-family: 'Montserrat', sans-serif;
-            color: var(--text-primary);
-            margin-bottom: 10px;
-        }
-
-        /* Contact Section */
-        .contact-wrapper {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 50px;
-        }
-
-        .contact-info {
-            display: flex;
-            flex-direction: column;
-            gap: 30px;
-        }
-
-        .contact-item {
-            display: flex;
-            align-items: center;
-            gap: 20px;
-            padding: 20px;
-            background: var(--secondary);
-            border-radius: 10px;
-            border: 1px solid rgba(197, 160, 101, 0.1);
-            transition: var(--transition);
-        }
-
-        .contact-item:hover {
-            border-color: var(--accent);
-            transform: translateX(5px);
-        }
-
-        .contact-item i {
-            width: 50px;
-            height: 50px;
-            background: rgba(197, 160, 101, 0.1);
-            border-radius: 10px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            color: var(--accent);
-            font-size: 1.2rem;
-            flex-shrink: 0;
-        }
-
-        .contact-item h4 {
-            font-family: 'Montserrat', sans-serif;
-            color: var(--white);
-            font-size: 1rem;
-            margin-bottom: 5px;
-        }
-
-        .contact-item p {
-            color: var(--text-secondary);
+        .hero-badge {
+            display: inline-block;
+            padding: 0.5rem 1.5rem;
+            border: 1px solid var(--accent-gold);
+            border-radius: 50px;
+            color: var(--accent-gold);
             font-size: 0.9rem;
+            margin-bottom: 2rem;
+            animation: fadeInUp 1s ease;
         }
 
-        .social-links {
-            display: flex;
-            gap: 15px;
-            margin-top: 20px;
+        .hero h1 {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 3.5rem;
+            font-weight: 700;
+            color: var(--text-white);
+            margin-bottom: 1rem;
+            animation: fadeInUp 1s ease 0.2s both;
         }
 
-        .social-links a {
-            width: 45px;
-            height: 45px;
-            background: var(--secondary);
-            border: 1px solid var(--accent);
-            border-radius: 50%;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            color: var(--accent);
-            font-size: 1.1rem;
-            transition: var(--transition);
-            text-decoration: none;
+        .hero h1 span {
+            color: var(--accent-gold);
         }
 
-        .social-links a:hover {
-            background: var(--accent);
-            color: var(--primary);
-            transform: translateY(-3px);
-        }
-
-        .contact-form {
-            background: var(--secondary);
-            padding: 40px;
-            border-radius: 10px;
-            border: 1px solid rgba(197, 160, 101, 0.1);
-        }
-
-        .form-group {
-            margin-bottom: 25px;
-        }
-
-        .form-group label {
-            display: block;
-            color: var(--text-primary);
-            font-size: 0.9rem;
-            margin-bottom: 8px;
+        .hero-tagline {
+            font-size: 1.3rem;
+            color: var(--accent-gold-light);
+            margin-bottom: 1.5rem;
             font-weight: 500;
+            animation: fadeInUp 1s ease 0.4s both;
         }
 
-        .form-group input,
-        .form-group textarea {
-            width: 100%;
-            padding: 12px 15px;
-            background: var(--primary);
-            border: 1px solid rgba(197, 160, 101, 0.2);
-            border-radius: 6px;
-            color: var(--text-primary);
-            font-family: 'Poppins', sans-serif;
-            font-size: 0.95rem;
-            transition: var(--transition);
+        .hero-intro {
+            font-size: 1.1rem;
+            color: var(--text-muted);
+            margin-bottom: 2.5rem;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+            animation: fadeInUp 1s ease 0.6s both;
         }
 
-        .form-group input:focus,
-        .form-group textarea:focus {
-            outline: none;
-            border-color: var(--accent);
-            box-shadow: 0 0 0 3px rgba(197, 160, 101, 0.1);
-        }
-
-        .form-group textarea {
-            min-height: 120px;
-            resize: vertical;
-        }
-
-        .submit-btn {
-            width: 100%;
-            padding: 15px;
-            background: var(--accent);
-            color: var(--primary);
-            border: none;
-            border-radius: 6px;
-            font-family: 'Montserrat', sans-serif;
-            font-size: 1rem;
+        .btn-primary {
+            display: inline-block;
+            padding: 1rem 2.5rem;
+            background: linear-gradient(135deg, var(--accent-gold) 0%, var(--accent-gold-light) 100%);
+            color: var(--primary-dark);
+            text-decoration: none;
             font-weight: 600;
-            cursor: pointer;
-            transition: var(--transition);
+            border-radius: 50px;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(212, 175, 55, 0.3);
+            animation: fadeInUp 1s ease 0.8s both;
         }
 
-        .submit-btn:hover {
-            background: var(--accent-light);
-            transform: translateY(-2px);
-            box-shadow: 0 10px 20px -10px rgba(197, 160, 101, 0.3);
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(212, 175, 55, 0.4);
         }
 
-        /* Footer */
-        footer {
-            text-align: center;
-            padding: 40px;
-            background: var(--secondary);
-            border-top: 1px solid rgba(197, 160, 101, 0.1);
-        }
-
-        footer p {
-            color: var(--text-secondary);
-            font-size: 0.9rem;
-        }
-
-        footer .heart {
-            color: var(--accent);
-        }
-
-        /* Animations */
         @keyframes fadeInUp {
             from {
                 opacity: 0;
@@ -785,50 +217,497 @@ html_content = '''<!DOCTYPE html>
             }
         }
 
-        @keyframes bounce {
-            0%, 20%, 50%, 80%, 100% {
-                transform: translateX(-50%) translateY(0);
-            }
-            40% {
-                transform: translateX(-50%) translateY(-10px);
-            }
-            60% {
-                transform: translateX(-50%) translateY(-5px);
-            }
+        /* Section Styles */
+        section {
+            padding: 5rem 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
         }
 
-        .fade-in {
+        .section-header {
+            text-align: center;
+            margin-bottom: 4rem;
+        }
+
+        .section-header h2 {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 2.5rem;
+            color: var(--text-white);
+            margin-bottom: 1rem;
+            position: relative;
+            display: inline-block;
+        }
+
+        .section-header h2::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 60px;
+            height: 3px;
+            background: linear-gradient(90deg, var(--accent-gold), var(--accent-gold-light));
+        }
+
+        .section-header p {
+            color: var(--text-muted);
+            margin-top: 1.5rem;
+            font-size: 1.1rem;
+        }
+
+        /* About Section */
+        .about-content {
+            display: grid;
+            grid-template-columns: 1fr 2fr;
+            gap: 3rem;
+            align-items: center;
+        }
+
+        .about-image {
+            position: relative;
+        }
+
+        .about-image-placeholder {
+            width: 100%;
+            aspect-ratio: 1;
+            border-radius: 20px;
+            background: linear-gradient(135deg, var(--accent-gold) 0%, var(--accent-gold-light) 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 4rem;
+            color: var(--primary-dark);
+            box-shadow: 0 10px 40px rgba(212, 175, 55, 0.2);
+        }
+
+        .about-image::after {
+            content: '';
+            position: absolute;
+            top: 20px;
+            left: 20px;
+            right: -20px;
+            bottom: -20px;
+            border: 2px solid var(--accent-gold);
+            border-radius: 20px;
+            z-index: -1;
+            opacity: 0.3;
+        }
+
+        .about-text h3 {
+            font-size: 1.8rem;
+            color: var(--accent-gold);
+            margin-bottom: 1rem;
+        }
+
+        .about-text p {
+            color: var(--text-muted);
+            margin-bottom: 1.5rem;
+            font-size: 1.05rem;
+        }
+
+        .about-traits {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1rem;
+            margin-top: 2rem;
+        }
+
+        .trait-tag {
+            padding: 0.5rem 1rem;
+            background: var(--bg-card);
+            border: 1px solid var(--border-gold);
+            border-radius: 50px;
+            color: var(--accent-gold);
+            font-size: 0.9rem;
+            transition: all 0.3s ease;
+        }
+
+        .trait-tag:hover {
+            background: var(--accent-gold);
+            color: var(--primary-dark);
+        }
+
+        /* Timeline */
+        .timeline {
+            position: relative;
+            padding-left: 3rem;
+        }
+
+        .timeline::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 0;
+            bottom: 0;
+            width: 3px;
+            background: linear-gradient(180deg, var(--accent-gold), var(--accent-gold-light));
+            border-radius: 3px;
+        }
+
+        .timeline-year {
+            position: relative;
+            margin-bottom: 3rem;
+        }
+
+        .timeline-year:last-child {
+            margin-bottom: 0;
+        }
+
+        .year-marker {
+            position: absolute;
+            left: -3.4rem;
+            top: 0;
+            width: 50px;
+            height: 50px;
+            background: var(--accent-gold);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            color: var(--primary-dark);
+            font-size: 0.9rem;
+            box-shadow: 0 0 20px rgba(212, 175, 55, 0.4);
+        }
+
+        .year-content {
+            background: var(--bg-card);
+            border: 1px solid var(--border-gold);
+            border-radius: 15px;
+            padding: 1.5rem;
+            backdrop-filter: blur(10px);
+        }
+
+        .year-content h3 {
+            color: var(--accent-gold);
+            font-size: 1.3rem;
+            margin-bottom: 1rem;
+            font-family: 'Montserrat', sans-serif;
+        }
+
+        .achievement-list {
+            list-style: none;
+        }
+
+        .achievement-list li {
+            padding: 0.7rem 0;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+            display: flex;
+            align-items: flex-start;
+            gap: 0.8rem;
+            color: var(--text-light);
+            font-size: 0.95rem;
+        }
+
+        .achievement-list li:last-child {
+            border-bottom: none;
+        }
+
+        .achievement-list li i {
+            color: var(--accent-gold);
+            margin-top: 0.2rem;
+            font-size: 0.8rem;
+        }
+
+        .badge {
+            display: inline-block;
+            padding: 0.2rem 0.6rem;
+            background: rgba(212, 175, 55, 0.15);
+            color: var(--accent-gold-light);
+            border-radius: 4px;
+            font-size: 0.75rem;
+            margin-left: 0.5rem;
+            font-weight: 500;
+        }
+
+        /* Leadership Cards */
+        .leadership-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+        }
+
+        .leadership-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border-gold);
+            border-radius: 15px;
+            padding: 2rem;
+            text-align: center;
+            transition: all 0.4s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .leadership-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 3px;
+            background: linear-gradient(90deg, var(--accent-gold), var(--accent-gold-light));
+            transform: scaleX(0);
+            transition: transform 0.4s ease;
+        }
+
+        .leadership-card:hover::before {
+            transform: scaleX(1);
+        }
+
+        .leadership-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+            border-color: var(--accent-gold);
+        }
+
+        .leadership-icon {
+            width: 70px;
+            height: 70px;
+            background: rgba(212, 175, 55, 0.1);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 1.5rem;
+            font-size: 1.8rem;
+            color: var(--accent-gold);
+            border: 2px solid var(--border-gold);
+        }
+
+        .leadership-card h3 {
+            color: var(--text-white);
+            font-size: 1.2rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .leadership-card p {
+            color: var(--text-muted);
+            font-size: 0.9rem;
+        }
+
+        /* Awards Section */
+        .awards-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .award-badge {
+            background: linear-gradient(135deg, rgba(212, 175, 55, 0.1) 0%, rgba(244, 208, 63, 0.05) 100%);
+            border: 2px solid var(--border-gold);
+            border-radius: 15px;
+            padding: 1.5rem;
+            text-align: center;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        .award-badge:hover {
+            transform: scale(1.05);
+            border-color: var(--accent-gold);
+            box-shadow: 0 5px 20px rgba(212, 175, 55, 0.2);
+        }
+
+        .award-icon {
+            font-size: 2.5rem;
+            color: var(--accent-gold);
+            margin-bottom: 1rem;
+        }
+
+        .award-badge h4 {
+            color: var(--text-white);
+            font-size: 1.1rem;
+            margin-bottom: 0.3rem;
+        }
+
+        .award-badge p {
+            color: var(--text-muted);
+            font-size: 0.85rem;
+        }
+
+        /* Sports Section */
+        .sports-placeholder {
+            text-align: center;
+            padding: 3rem;
+            background: var(--bg-card);
+            border: 1px dashed var(--border-gold);
+            border-radius: 15px;
+        }
+
+        .sports-placeholder i {
+            font-size: 3rem;
+            color: var(--accent-gold);
+            margin-bottom: 1rem;
+        }
+
+        .sports-placeholder h3 {
+            color: var(--text-white);
+            margin-bottom: 0.5rem;
+        }
+
+        .sports-placeholder p {
+            color: var(--text-muted);
+        }
+
+        /* Contact Section */
+        .contact-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+        }
+
+        .contact-info h3 {
+            color: var(--accent-gold);
+            font-size: 1.5rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+            color: var(--text-muted);
+        }
+
+        .contact-item i {
+            width: 45px;
+            height: 45px;
+            background: rgba(212, 175, 55, 0.1);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--accent-gold);
+            font-size: 1.1rem;
+        }
+
+        .social-links {
+            display: flex;
+            gap: 1rem;
+            margin-top: 2rem;
+        }
+
+        .social-links a {
+            width: 45px;
+            height: 45px;
+            background: var(--bg-card);
+            border: 1px solid var(--border-gold);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--accent-gold);
+            font-size: 1.2rem;
+            transition: all 0.3s ease;
+            text-decoration: none;
+        }
+
+        .social-links a:hover {
+            background: var(--accent-gold);
+            color: var(--primary-dark);
+            transform: translateY(-3px);
+        }
+
+        .contact-form {
+            background: var(--bg-card);
+            border: 1px solid var(--border-gold);
+            border-radius: 15px;
+            padding: 2rem;
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group label {
+            display: block;
+            color: var(--text-light);
+            margin-bottom: 0.5rem;
+            font-size: 0.9rem;
+        }
+
+        .form-group input,
+        .form-group textarea {
+            width: 100%;
+            padding: 0.8rem 1rem;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid var(--border-gold);
+            border-radius: 8px;
+            color: var(--text-white);
+            font-family: 'Poppins', sans-serif;
+            transition: all 0.3s ease;
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: var(--accent-gold);
+            box-shadow: 0 0 10px rgba(212, 175, 55, 0.1);
+        }
+
+        .form-group textarea {
+            resize: vertical;
+            min-height: 120px;
+        }
+
+        .btn-submit {
+            width: 100%;
+            padding: 1rem;
+            background: linear-gradient(135deg, var(--accent-gold) 0%, var(--accent-gold-light) 100%);
+            color: var(--primary-dark);
+            border: none;
+            border-radius: 8px;
+            font-weight: 600;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        .btn-submit:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 20px rgba(212, 175, 55, 0.3);
+        }
+
+        /* Footer */
+        footer {
+            text-align: center;
+            padding: 2rem;
+            border-top: 1px solid var(--border-gold);
+            color: var(--text-muted);
+            font-size: 0.9rem;
+        }
+
+        footer span {
+            color: var(--accent-gold);
+        }
+
+        /* Scroll Animation */
+        .scroll-reveal {
             opacity: 0;
             transform: translateY(30px);
-            transition: opacity 0.6s ease-out, transform 0.6s ease-out;
+            transition: all 0.8s ease;
         }
 
-        .fade-in.visible {
+        .scroll-reveal.active {
             opacity: 1;
             transform: translateY(0);
         }
 
         /* Responsive */
-        @media (max-width: 968px) {
-            .about-content,
-            .contact-wrapper {
-                grid-template-columns: 1fr;
-            }
-
-            .about {
-                padding: 40px 30px;
-            }
-
+        @media (max-width: 768px) {
             .nav-links {
                 display: none;
                 position: absolute;
                 top: 100%;
                 left: 0;
                 right: 0;
-                background: var(--primary);
+                background: rgba(10, 22, 40, 0.98);
                 flex-direction: column;
-                padding: 20px;
-                border-top: 1px solid rgba(197, 160, 101, 0.1);
+                padding: 1.5rem;
+                gap: 1rem;
+                border-bottom: 1px solid var(--border-gold);
             }
 
             .nav-links.active {
@@ -838,334 +717,332 @@ html_content = '''<!DOCTYPE html>
             .mobile-menu-btn {
                 display: block;
             }
-        }
 
-        @media (max-width: 768px) {
-            section {
-                padding: 60px 25px;
+            .hero h1 {
+                font-size: 2.2rem;
             }
 
-            .navbar {
-                padding: 15px 25px;
+            .hero-tagline {
+                font-size: 1rem;
             }
 
-            .hero {
-                padding: 100px 25px 50px;
+            .about-content {
+                grid-template-columns: 1fr;
             }
 
-            .about {
-                padding: 30px 20px;
+            .contact-grid {
+                grid-template-columns: 1fr;
             }
 
             .timeline {
-                padding-left: 20px;
+                padding-left: 2.5rem;
             }
 
-            .achievement-list li {
-                flex-direction: column;
-                align-items: flex-start;
-                gap: 5px;
+            .year-marker {
+                left: -2.9rem;
+                width: 40px;
+                height: 40px;
+                font-size: 0.8rem;
             }
 
-            .achievement-list li .place {
-                margin-left: 28px;
+            section {
+                padding: 3rem 1.5rem;
             }
 
-            .contact-form {
-                padding: 25px;
+            .section-header h2 {
+                font-size: 2rem;
             }
         }
     </style>
 </head>
 <body>
     <!-- Navigation -->
-    <nav class="navbar" id="navbar">
-        <a href="#" class="logo">PD.</a>
-        <ul class="nav-links" id="navLinks">
-            <li><a href="#home" class="active">Home</a></li>
-            <li><a href="#about">About</a></li>
-            <li><a href="#achievements">Achievements</a></li>
-            <li><a href="#leadership">Leadership</a></li>
-            <li><a href="#awards">Awards</a></li>
-            <li><a href="#sports">Sports</a></li>
-            <li><a href="#contact">Contact</a></li>
-        </ul>
-        <button class="mobile-menu-btn" id="mobileMenuBtn">
-            <i class="fas fa-bars"></i>
-        </button>
+    <nav class="navbar">
+        <div class="nav-container">
+            <a href="#" class="logo">P.D.</a>
+            <ul class="nav-links" id="navLinks">
+                <li><a href="#home">Home</a></li>
+                <li><a href="#about">About</a></li>
+                <li><a href="#achievements">Achievements</a></li>
+                <li><a href="#leadership">Leadership</a></li>
+                <li><a href="#awards">Awards</a></li>
+                <li><a href="#sports">Sports</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+            <button class="mobile-menu-btn" id="mobileMenuBtn">
+                <i class="fas fa-bars"></i>
+            </button>
+        </div>
     </nav>
 
     <!-- Hero Section -->
     <section class="hero" id="home">
         <div class="hero-content">
-            <p class="hero-greeting">Hello, I am</p>
-            <h1 class="hero-name">Pramodya <span>Dilrangi</span></h1>
+            <div class="hero-badge">Welcome to My Portfolio</div>
+            <h1>Pramodya <span>Dilrangi</span></h1>
             <p class="hero-tagline">Student Leader | Creative Writer | Academic Achiever</p>
-            <p class="hero-description">
-                A dedicated student with a passion for leadership, literature, and academic excellence. 
-                Committed to making a positive impact through creativity, discipline, and unwavering determination.
+            <p class="hero-intro">
+                A dedicated student with a passion for leadership, creative writing, and academic excellence. 
+                Committed to making a positive impact through education and community service.
             </p>
-            <a href="#achievements" class="cta-button">View My Achievements</a>
-        </div>
-        <div class="scroll-indicator">
-            <i class="fas fa-chevron-down"></i>
+            <a href="#achievements" class="btn-primary">View My Achievements</a>
         </div>
     </section>
 
     <!-- About Section -->
-    <section id="about">
-        <h2 class="section-title"><i class="fas fa-user-graduate"></i> About Me</h2>
-        <p class="section-subtitle">Get to know more about my journey and aspirations</p>
-        <div class="section-line"></div>
-        
-        <div class="about fade-in">
-            <div class="about-content">
-                <div class="about-image">
-                    <div class="about-image-placeholder">
-                        <i class="fas fa-user"></i>
-                    </div>
+    <section id="about" class="scroll-reveal">
+        <div class="section-header">
+            <h2>About Me</h2>
+            <p>Get to know more about my journey and aspirations</p>
+        </div>
+        <div class="about-content">
+            <div class="about-image">
+                <div class="about-image-placeholder">
+                    <i class="fas fa-user-graduate"></i>
                 </div>
-                <div class="about-text">
-                    <h3>Driven by Passion, Guided by Purpose</h3>
-                    <p>
-                        I am Pramodya Dilrangi, a student who believes in the power of knowledge, creativity, and leadership. 
-                        Throughout my academic journey, I have consistently strived for excellence in both curricular and extracurricular activities.
-                    </p>
-                    <p>
-                        My passion for Sinhala literature and language has earned me numerous accolades at zonal, provincial, and national levels. 
-                        As a student leader, I have had the privilege of serving my school community in various capacities, 
-                        developing skills in communication, organization, and teamwork.
-                    </p>
-                    <p>
-                        I am committed to continuous growth, embracing challenges as opportunities to learn and inspire others 
-                        along the way.
-                    </p>
-                    <div class="traits">
-                        <span class="trait-tag">Leadership</span>
-                        <span class="trait-tag">Creative Writing</span>
-                        <span class="trait-tag">Academic Excellence</span>
-                        <span class="trait-tag">Public Speaking</span>
-                        <span class="trait-tag">Teamwork</span>
-                        <span class="trait-tag">Discipline</span>
-                    </div>
+            </div>
+            <div class="about-text">
+                <h3>Driven by Excellence, Guided by Integrity</h3>
+                <p>
+                    I am Pramodya Dilrangi, a passionate student leader with a strong commitment to academic 
+                    excellence and creative expression. Throughout my educational journey, I have consistently 
+                    demonstrated leadership qualities that inspire and motivate my peers.
+                </p>
+                <p>
+                    My love for creative writing and literature has earned me numerous accolades at zonal, 
+                    provincial, and national levels. I believe in the power of words to transform minds and 
+                    communities.
+                </p>
+                <p>
+                    As a student leader, I have served in various capacities, fostering a spirit of unity, 
+                    discipline, and environmental consciousness among my fellow students.
+                </p>
+                <div class="about-traits">
+                    <span class="trait-tag">Leadership</span>
+                    <span class="trait-tag">Creative Writing</span>
+                    <span class="trait-tag">Academic Excellence</span>
+                    <span class="trait-tag">Environmental Awareness</span>
+                    <span class="trait-tag">Teamwork</span>
+                    <span class="trait-tag">Discipline</span>
                 </div>
             </div>
         </div>
     </section>
 
     <!-- Academic Achievements -->
-    <section id="achievements">
-        <h2 class="section-title"><i class="fas fa-trophy"></i> Academic Achievements</h2>
-        <p class="section-subtitle">A timeline of my academic accomplishments and recognitions</p>
-        <div class="section-line"></div>
-
-        <div class="timeline fade-in">
+    <section id="achievements" class="scroll-reveal">
+        <div class="section-header">
+            <h2>Academic Achievements</h2>
+            <p>A timeline of my academic accomplishments and recognitions</p>
+        </div>
+        <div class="timeline">
             <div class="timeline-year">
-                <span class="year-badge">2014</span>
-                <ul class="achievement-list">
-                    <li><i class="fas fa-medal"></i> භාෂා භාවිතය හා අවබෝධය – ප්‍රථම ස්ථානය <span class="place">(කලාප)</span></li>
-                    <li><i class="fas fa-medal"></i> මාතෘකානුකූල කාව්‍ය රචනා – ප්‍රථම ස්ථානය <span class="place">(කලාප)</span></li>
-                    <li><i class="fas fa-medal"></i> සමාජ විද්‍යාව – ප්‍රථම ස්ථානය <span class="place">(කලාප)</span></li>
-                </ul>
+                <div class="year-marker">2014</div>
+                <div class="year-content">
+                    <h3>Year 2014</h3>
+                    <ul class="achievement-list">
+                        <li><i class="fas fa-trophy"></i> භාෂා භාවිතය හා අවබෝධය – ප්‍රථම ස්ථානය <span class="badge">කලාප</span></li>
+                        <li><i class="fas fa-trophy"></i> මාතෘකානුකූල කාව්‍ය රචනා – ප්‍රථම ස්ථානය <span class="badge">කලාප</span></li>
+                        <li><i class="fas fa-trophy"></i> සමාජ විද්‍යාව – ප්‍රථම ස්ථානය <span class="badge">කලාප</span></li>
+                    </ul>
+                </div>
             </div>
-
             <div class="timeline-year">
-                <span class="year-badge">2015</span>
-                <ul class="achievement-list">
-                    <li><i class="fas fa-medal"></i> භාෂා භාවිතය හා අවබෝධය – ප්‍රථම ස්ථානය <span class="place">(කලාප)</span></li>
-                    <li><i class="fas fa-medal"></i> පද්‍ය නිර්මාණය හා අවබෝධය – දෙවන ස්ථානය <span class="place">(කලාප)</span></li>
-                    <li><i class="fas fa-medal"></i> සාහිත්‍ය දැනුම මිනුම – තෙවන ස්ථානය <span class="place">(කලාප)</span></li>
-                    <li><i class="fas fa-medal"></i> සමාජ විද්‍යාව – ප්‍රථම ස්ථානය <span class="place">(කලාප)</span></li>
-                </ul>
+                <div class="year-marker">2015</div>
+                <div class="year-content">
+                    <h3>Year 2015</h3>
+                    <ul class="achievement-list">
+                        <li><i class="fas fa-trophy"></i> භාෂා භාවිතය හා අවබෝධය – ප්‍රථම ස්ථානය <span class="badge">කලාප</span></li>
+                        <li><i class="fas fa-medal"></i> පද්‍ය නිර්මාණය හා අවබෝධය – දෙවන ස්ථානය <span class="badge">කලාප</span></li>
+                        <li><i class="fas fa-award"></i> සාහිත්‍ය දැනුම මිනුම – තෙවන ස්ථානය <span class="badge">කලාප</span></li>
+                        <li><i class="fas fa-trophy"></i> සමාජ විද්‍යාව – ප්‍රථම ස්ථානය <span class="badge">කලාප</span></li>
+                    </ul>
+                </div>
             </div>
-
             <div class="timeline-year">
-                <span class="year-badge">2016</span>
-                <ul class="achievement-list">
-                    <li><i class="fas fa-medal"></i> භාෂා භාවිතය හා අවබෝධය – ප්‍රථම ස්ථානය <span class="place">(කලාප)</span></li>
-                    <li><i class="fas fa-medal"></i> පද්‍ය නිර්මාණය හා අවබෝධය – දෙවන ස්ථානය <span class="place">(කලාප)</span></li>
-                    <li><i class="fas fa-medal"></i> පද්‍ය නිර්මාණය හා අවබෝධය – දෙවන ස්ථානය <span class="place">(පළාත්)</span></li>
-                    <li><i class="fas fa-medal"></i> පද්‍ය නිර්මාණය හා අවබෝධය – සමස්ත ලංකා කුසලතා <span class="place">(ජාතික)</span></li>
-                </ul>
+                <div class="year-marker">2016</div>
+                <div class="year-content">
+                    <h3>Year 2016</h3>
+                    <ul class="achievement-list">
+                        <li><i class="fas fa-trophy"></i> භාෂා භාවිතය හා අවබෝධය – ප්‍රථම ස්ථානය <span class="badge">කලාප</span></li>
+                        <li><i class="fas fa-medal"></i> පද්‍ය නිර්මාණය හා අවබෝධය – දෙවන ස්ථානය <span class="badge">කලාප</span></li>
+                        <li><i class="fas fa-medal"></i> පද්‍ය නිර්මාණය හා අවබෝධය – දෙවන ස්ථානය <span class="badge">පළාත්</span></li>
+                        <li><i class="fas fa-crown"></i> පද්‍ය නිර්මාණය හා අවබෝධය – සමස්ත ලංකා කුසලතා</li>
+                    </ul>
+                </div>
             </div>
-
             <div class="timeline-year">
-                <span class="year-badge">2017</span>
-                <ul class="achievement-list">
-                    <li><i class="fas fa-medal"></i> භාෂා භාවිතය හා අවබෝධය – තෙවන ස්ථානය <span class="place">(කලාප)</span></li>
-                    <li><i class="fas fa-medal"></i> ගද්‍ය රචනා හා ප්‍රායෝගික ලේඛන – තෙවන ස්ථානය <span class="place">(කලාප)</span></li>
-                    <li><i class="fas fa-medal"></i> සමාජ විද්‍යාව – තෙවන ස්ථානය <span class="place">(කලාප)</span></li>
-                </ul>
+                <div class="year-marker">2017</div>
+                <div class="year-content">
+                    <h3>Year 2017</h3>
+                    <ul class="achievement-list">
+                        <li><i class="fas fa-award"></i> භාෂා භාවිතය හා අවබෝධය – තෙවන ස්ථානය <span class="badge">කලාප</span></li>
+                        <li><i class="fas fa-award"></i> ගද්‍ය රචනා හා ප්‍රායෝගික ලේඛන – තෙවන ස්ථානය <span class="badge">කලාප</span></li>
+                        <li><i class="fas fa-award"></i> සමාජ විද්‍යාව – තෙවන ස්ථානය <span class="badge">කලාප</span></li>
+                    </ul>
+                </div>
             </div>
-
             <div class="timeline-year">
-                <span class="year-badge">2018</span>
-                <ul class="achievement-list">
-                    <li><i class="fas fa-medal"></i> ගද්‍ය රචනා හා ප්‍රායෝගික ලේඛන – තෙවන ස්ථානය <span class="place">(කලාප)</span></li>
-                    <li><i class="fas fa-medal"></i> සමාජ විද්‍යාව – ප්‍රථම ස්ථානය <span class="place">(කලාප)</span></li>
-                    <li><i class="fas fa-medal"></i> ප්‍රාදේශීය සාහිත්‍ය තරඟාවලිය (ගද්‍ය) – දෙවන ස්ථානය <span class="place">(කනිෂ්ඨ)</span></li>
-                </ul>
+                <div class="year-marker">2018</div>
+                <div class="year-content">
+                    <h3>Year 2018</h3>
+                    <ul class="achievement-list">
+                        <li><i class="fas fa-award"></i> ගද්‍ය රචනා හා ප්‍රායෝගික ලේඛන – තෙවන ස්ථානය <span class="badge">කලාප</span></li>
+                        <li><i class="fas fa-trophy"></i> සමාජ විද්‍යාව – ප්‍රථම ස්ථානය <span class="badge">කලාප</span></li>
+                        <li><i class="fas fa-medal"></i> ප්‍රාදේශීය සාහිත්‍ය තරඟාවලිය (ගද්‍ය) – දෙවන ස්ථානය <span class="badge">කනිෂ්ඨ</span></li>
+                    </ul>
+                </div>
             </div>
-
             <div class="timeline-year">
-                <span class="year-badge">2019</span>
-                <ul class="achievement-list">
-                    <li><i class="fas fa-medal"></i> පද්‍ය නිර්මාණය හා අවබෝධය – ප්‍රථම ස්ථානය <span class="place">(කලාප)</span></li>
-                    <li><i class="fas fa-medal"></i> ගද්‍ය රචනා හා ප්‍රායෝගික ලේඛන – ප්‍රථම ස්ථානය <span class="place">(කලාප)</span></li>
-                    <li><i class="fas fa-medal"></i> ප්‍රාදේශීය සාහිත්‍ය තරඟාවලිය (ගද්‍ය) – ප්‍රථම ස්ථානය <span class="place">(කනිෂ්ඨ)</span></li>
-                </ul>
+                <div class="year-marker">2019</div>
+                <div class="year-content">
+                    <h3>Year 2019</h3>
+                    <ul class="achievement-list">
+                        <li><i class="fas fa-trophy"></i> පද්‍ය නිර්මාණය හා අවබෝධය – ප්‍රථම ස්ථානය <span class="badge">කලාප</span></li>
+                        <li><i class="fas fa-trophy"></i> ගද්‍ය රචනා හා ප්‍රායෝගික ලේඛන – ප්‍රථම ස්ථානය <span class="badge">කලාප</span></li>
+                        <li><i class="fas fa-trophy"></i> ප්‍රාදේශීය සාහිත්‍ය තරඟාවලිය (ගද්‍ය) – ප්‍රථම ස්ථානය <span class="badge">කනිෂ්ඨ</span></li>
+                    </ul>
+                </div>
             </div>
         </div>
     </section>
 
     <!-- Leadership Section -->
-    <section id="leadership">
-        <h2 class="section-title"><i class="fas fa-star"></i> Leadership & Experience</h2>
-        <p class="section-subtitle">Roles and responsibilities that shaped my leadership journey</p>
-        <div class="section-line"></div>
-
-        <div class="leadership-grid fade-in">
+    <section id="leadership" class="scroll-reveal">
+        <div class="section-header">
+            <h2>Leadership & Experience</h2>
+            <p>Roles and responsibilities that shaped my leadership journey</p>
+        </div>
+        <div class="leadership-grid">
+            <div class="leadership-card">
+                <div class="leadership-icon">
+                    <i class="fas fa-star"></i>
+                </div>
+                <h3>පාසල් ශිෂ්‍ය නායිකාව</h3>
+                <p>School Prefect (2014, 2016, 2017, 2018)</p>
+            </div>
             <div class="leadership-card">
                 <div class="leadership-icon">
                     <i class="fas fa-crown"></i>
                 </div>
-                <h3>පාසල් ශිෂ්‍ය නායිකාව</h3>
-                <p class="years">2014, 2016, 2017, 2018</p>
-            </div>
-
-            <div class="leadership-card">
-                <div class="leadership-icon">
-                    <i class="fas fa-gem"></i>
-                </div>
                 <h3>ප්‍රධාන ශිෂ්‍ය නායිකා</h3>
-                <p class="years">2019</p>
+                <p>Head Prefect (2019)</p>
             </div>
-
             <div class="leadership-card">
                 <div class="leadership-icon">
                     <i class="fas fa-leaf"></i>
                 </div>
                 <h3>පාසල් පරිසර නියමු කණ්ඩායම් නායිකා</h3>
-                <p class="years">School Environmental Pioneer Leader</p>
+                <p>School Environment Pioneer Team Leader</p>
             </div>
-
             <div class="leadership-card">
                 <div class="leadership-icon">
                     <i class="fas fa-users"></i>
                 </div>
                 <h3>පන්ති නායිකා</h3>
-                <p class="years">Class Leader</p>
+                <p>Class Monitor</p>
             </div>
-
             <div class="leadership-card">
                 <div class="leadership-icon">
                     <i class="fas fa-praying-hands"></i>
                 </div>
                 <h3>දහම් පාසල් උප ප්‍රධාන ශිෂ්‍ය නායිකා</h3>
-                <p class="years">2018 – 2019</p>
+                <p>Deputy Head Prefect, Dhamma School (2018–2019)</p>
             </div>
         </div>
     </section>
 
     <!-- Awards Section -->
-    <section id="awards">
-        <h2 class="section-title"><i class="fas fa-award"></i> Awards & Certifications</h2>
-        <p class="section-subtitle">Badges and recognitions earned throughout my journey</p>
-        <div class="section-line"></div>
-
-        <div class="awards-container fade-in">
+    <section id="awards" class="scroll-reveal">
+        <div class="section-header">
+            <h2>Awards & Certifications</h2>
+            <p>Recognitions and badges earned throughout my journey</p>
+        </div>
+        <div class="awards-grid">
             <div class="award-badge">
-                <i class="fas fa-seedling award-icon"></i>
-                <span class="award-name">තුරුලතා</span>
+                <div class="award-icon"><i class="fas fa-gem"></i></div>
+                <h4>තුරුලතා</h4>
+                <p>Thurulatha Badge</p>
             </div>
             <div class="award-badge">
-                <i class="fas fa-dove award-icon"></i>
-                <span class="award-name">විහඟ</span>
+                <div class="award-icon"><i class="fas fa-dove"></i></div>
+                <h4>විහඟ</h4>
+                <p>Vihaga Badge</p>
             </div>
             <div class="award-badge">
-                <i class="fas fa-tree award-icon"></i>
-                <span class="award-name">පරිසර නියමු</span>
+                <div class="award-icon"><i class="fas fa-tree"></i></div>
+                <h4>පරිසර නියමු</h4>
+                <p>Environment Pioneer</p>
             </div>
             <div class="award-badge">
-                <i class="fas fa-leaf award-icon"></i>
-                <span class="award-name">හරිත වර්ණ</span>
+                <div class="award-icon"><i class="fas fa-seedling"></i></div>
+                <h4>හරිත වර්ණ</h4>
+                <p>Haritha Warna</p>
             </div>
             <div class="award-badge">
-                <i class="fas fa-crown award-icon"></i>
-                <span class="award-name">රජත පදක්කම්</span>
+                <div class="award-icon"><i class="fas fa-medal"></i></div>
+                <h4>රජත පදක්කම්</h4>
+                <p>Rajatha Padakkama</p>
             </div>
         </div>
     </section>
 
     <!-- Sports Section -->
-    <section id="sports">
-        <h2 class="section-title"><i class="fas fa-running"></i> Sports Achievements</h2>
-        <p class="section-subtitle">Athletic accomplishments and sporting endeavors</p>
-        <div class="section-line"></div>
-
-        <div class="sports-placeholder fade-in">
-            <i class="fas fa-trophy"></i>
-            <h3>Sports Achievements</h3>
-            <p>This section is reserved for future sports accomplishments. Stay tuned for updates!</p>
+    <section id="sports" class="scroll-reveal">
+        <div class="section-header">
+            <h2>Sports Achievements</h2>
+            <p>Athletic accomplishments and participations</p>
+        </div>
+        <div class="sports-placeholder">
+            <i class="fas fa-running"></i>
+            <h3>Coming Soon</h3>
+            <p>Sports achievements and records will be updated here.</p>
         </div>
     </section>
 
     <!-- Contact Section -->
-    <section id="contact">
-        <h2 class="section-title"><i class="fas fa-envelope"></i> Get In Touch</h2>
-        <p class="section-subtitle">Feel free to reach out for collaborations or inquiries</p>
-        <div class="section-line"></div>
-
-        <div class="contact-wrapper fade-in">
+    <section id="contact" class="scroll-reveal">
+        <div class="section-header">
+            <h2>Get In Touch</h2>
+            <p>Feel free to reach out for collaborations or inquiries</p>
+        </div>
+        <div class="contact-grid">
             <div class="contact-info">
+                <h3>Contact Information</h3>
                 <div class="contact-item">
                     <i class="fas fa-envelope"></i>
-                    <div>
-                        <h4>Email</h4>
-                        <p>pramodya.dilrangi@email.com</p>
-                    </div>
+                    <span>your.email@example.com</span>
                 </div>
                 <div class="contact-item">
                     <i class="fas fa-phone"></i>
-                    <div>
-                        <h4>Phone</h4>
-                        <p>+94 XX XXX XXXX</p>
-                    </div>
+                    <span>+94 XX XXX XXXX</span>
                 </div>
                 <div class="contact-item">
                     <i class="fas fa-map-marker-alt"></i>
-                    <div>
-                        <h4>Location</h4>
-                        <p>Sri Lanka</p>
-                    </div>
+                    <span>Sri Lanka</span>
                 </div>
                 <div class="social-links">
-                    <a href="#" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
-                    <a href="#" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
-                    <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
-                    <a href="#" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+                    <a href="#"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+                    <a href="#"><i class="fab fa-twitter"></i></a>
                 </div>
             </div>
-
             <div class="contact-form">
-                <form onsubmit="event.preventDefault(); alert('Thank you for your message! This is a demo form.');">
+                <form onsubmit="event.preventDefault(); alert('Thank you for your message! I will get back to you soon.');">
                     <div class="form-group">
                         <label for="name">Your Name</label>
-                        <input type="text" id="name" name="name" placeholder="Enter your name" required>
+                        <input type="text" id="name" placeholder="Enter your name" required>
                     </div>
                     <div class="form-group">
                         <label for="email">Your Email</label>
-                        <input type="email" id="email" name="email" placeholder="Enter your email" required>
+                        <input type="email" id="email" placeholder="Enter your email" required>
                     </div>
                     <div class="form-group">
-                        <label for="subject">Subject</label>
-                        <input type="text" id="subject" name="subject" placeholder="Enter subject">
+                        <label for="message">Your Message</label>
+                        <textarea id="message" placeholder="Write your message here..." required></textarea>
                     </div>
-                    <div class="form-group">
-                        <label for="message">Message</label>
-                        <textarea id="message" name="message" placeholder="Write your message here..." required></textarea>
-                    </div>
-                    <button type="submit" class="submit-btn">Send Message</button>
+                    <button type="submit" class="btn-submit">Send Message</button>
                 </form>
             </div>
         </div>
@@ -1173,24 +1050,14 @@ html_content = '''<!DOCTYPE html>
 
     <!-- Footer -->
     <footer>
-        <p> Designed with <span class="heart"><i class="fas fa-heart"></i></span> by Pramodya Dilrangi</p>
-        <p style="margin-top: 10px; font-size: 0.8rem;"> All Rights Reserved.</p>
+        <p>© 2024 <span>Pramodya Dilrangi</span>. All Rights Reserved. | Built with passion & dedication</p>
     </footer>
 
     <script>
-        // Navbar scroll effect
-        const navbar = document.getElementById('navbar');
-        window.addEventListener('scroll', () => {
-            if (window.scrollY > 50) {
-                navbar.classList.add('scrolled');
-            } else {
-                navbar.classList.remove('scrolled');
-            }
-        });
-
-        // Mobile menu toggle
+        // Mobile Menu Toggle
         const mobileMenuBtn = document.getElementById('mobileMenuBtn');
         const navLinks = document.getElementById('navLinks');
+
         mobileMenuBtn.addEventListener('click', () => {
             navLinks.classList.toggle('active');
         });
@@ -1202,37 +1069,44 @@ html_content = '''<!DOCTYPE html>
             });
         });
 
-        // Active nav link on scroll
-        const sections = document.querySelectorAll('section[id]');
-        window.addEventListener('scroll', () => {
-            let current = '';
-            sections.forEach(section => {
-                const sectionTop = section.offsetTop;
-                const sectionHeight = section.clientHeight;
-                if (scrollY >= sectionTop - 200) {
-                    current = section.getAttribute('id');
+        // Scroll Reveal Animation
+        const scrollReveal = () => {
+            const elements = document.querySelectorAll('.scroll-reveal');
+            elements.forEach(element => {
+                const elementTop = element.getBoundingClientRect().top;
+                const windowHeight = window.innerHeight;
+                if (elementTop < windowHeight - 100) {
+                    element.classList.add('active');
                 }
             });
+        };
 
-            document.querySelectorAll('.nav-links a').forEach(link => {
-                link.classList.remove('active');
-                if (link.getAttribute('href') === '#' + current) {
-                    link.classList.add('active');
+        window.addEventListener('scroll', scrollReveal);
+        window.addEventListener('load', scrollReveal);
+
+        // Smooth scroll for navigation links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
                 }
             });
         });
 
-        // Fade in animation on scroll
-        const fadeElements = document.querySelectorAll('.fade-in');
-        const fadeObserver = new IntersectionObserver((entries) => {
-            entries.forEach(entry => {
-                if (entry.isIntersecting) {
-                    entry.target.classList.add('visible');
-                }
-            });
-        }, { threshold: 0.1 });
-
-        fadeElements.forEach(el => fadeObserver.observe(el));
+        // Navbar background on scroll
+        const navbar = document.querySelector('.navbar');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 50) {
+                navbar.style.background = 'rgba(10, 22, 40, 0.98)';
+            } else {
+                navbar.style.background = 'rgba(10, 22, 40, 0.95)';
+            }
+        });
     </script>
 </body>
 </html>'''
@@ -1241,4 +1115,4 @@ with open('/mnt/agents/output/pramodya_dilrangi_portfolio.html', 'w', encoding='
     f.write(html_content)
 
 print("Portfolio website generated successfully!")
-print(f"File saved to: /mnt/agents/output/pramodya_dilrangi_portfolio.html")
+print("File saved to: /mnt/agents/output/pramodya_dilrangi_portfolio.html")
