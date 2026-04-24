@@ -1,749 +1,1244 @@
 
-html_code = '''<!DOCTYPE html>
-<html lang="en">
+html_content = '''<!DOCTYPE html>
+<html lang="si">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Pramodya Dilrangi - Social Impact & Community</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <title>Pramodya Dilrangi | Portfolio</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <link rel="stylesheet" href="style.css">
+    <style>
+        :root {
+            --primary: #0a192f;
+            --secondary: #112240;
+            --accent: #c5a065;
+            --accent-light: #e8d5a3;
+            --text-primary: #e6f1ff;
+            --text-secondary: #8892b0;
+            --white: #ffffff;
+            --transition: all 0.3s cubic-bezier(0.645, 0.045, 0.355, 1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: var(--primary);
+            color: var(--text-primary);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* Navigation */
+        .navbar {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            padding: 20px 50px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 1000;
+            background: rgba(10, 25, 47, 0.95);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid rgba(197, 160, 101, 0.1);
+            transition: var(--transition);
+        }
+
+        .navbar.scrolled {
+            padding: 15px 50px;
+            box-shadow: 0 10px 30px -10px rgba(2, 12, 27, 0.7);
+        }
+
+        .logo {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--accent);
+            text-decoration: none;
+            letter-spacing: 1px;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 30px;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: var(--text-primary);
+            text-decoration: none;
+            font-size: 0.9rem;
+            font-weight: 500;
+            position: relative;
+            padding: 5px 0;
+            transition: var(--transition);
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--accent);
+            transition: var(--transition);
+        }
+
+        .nav-links a:hover::after,
+        .nav-links a.active::after {
+            width: 100%;
+        }
+
+        .nav-links a:hover {
+            color: var(--accent);
+        }
+
+        .mobile-menu-btn {
+            display: none;
+            background: none;
+            border: none;
+            color: var(--accent);
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+
+        /* Hero Section */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            padding: 100px 50px 50px;
+            background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 50%, #0a192f 100%);
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: 
+                radial-gradient(circle at 20% 50%, rgba(197, 160, 101, 0.05) 0%, transparent 50%),
+                radial-gradient(circle at 80% 80%, rgba(197, 160, 101, 0.03) 0%, transparent 50%);
+            pointer-events: none;
+        }
+
+        .hero-content {
+            text-align: center;
+            max-width: 900px;
+            z-index: 1;
+            animation: fadeInUp 1s ease-out;
+        }
+
+        .hero-greeting {
+            color: var(--accent);
+            font-family: 'Montserrat', sans-serif;
+            font-size: 1.1rem;
+            font-weight: 500;
+            margin-bottom: 20px;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+        }
+
+        .hero-name {
+            font-family: 'Montserrat', sans-serif;
+            font-size: clamp(2.5rem, 5vw, 4.5rem);
+            font-weight: 700;
+            color: var(--white);
+            margin-bottom: 15px;
+            line-height: 1.1;
+        }
+
+        .hero-name span {
+            color: var(--accent);
+        }
+
+        .hero-tagline {
+            font-size: clamp(1rem, 2vw, 1.3rem);
+            color: var(--text-secondary);
+            margin-bottom: 30px;
+            font-weight: 400;
+        }
+
+        .hero-description {
+            font-size: 1.1rem;
+            color: var(--text-secondary);
+            max-width: 600px;
+            margin: 0 auto 40px;
+            line-height: 1.8;
+        }
+
+        .cta-button {
+            display: inline-block;
+            padding: 15px 35px;
+            background: transparent;
+            color: var(--accent);
+            border: 2px solid var(--accent);
+            border-radius: 4px;
+            font-size: 1rem;
+            font-weight: 600;
+            text-decoration: none;
+            cursor: pointer;
+            transition: var(--transition);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .cta-button::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: var(--accent);
+            transition: var(--transition);
+            z-index: -1;
+        }
+
+        .cta-button:hover::before {
+            left: 0;
+        }
+
+        .cta-button:hover {
+            color: var(--primary);
+            transform: translateY(-3px);
+            box-shadow: 0 10px 30px -10px rgba(197, 160, 101, 0.3);
+        }
+
+        .scroll-indicator {
+            position: absolute;
+            bottom: 40px;
+            left: 50%;
+            transform: translateX(-50%);
+            animation: bounce 2s infinite;
+        }
+
+        .scroll-indicator i {
+            color: var(--accent);
+            font-size: 1.5rem;
+        }
+
+        /* Section Styles */
+        section {
+            padding: 100px 50px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .section-title {
+            font-family: 'Montserrat', sans-serif;
+            font-size: clamp(1.8rem, 3vw, 2.5rem);
+            font-weight: 700;
+            color: var(--white);
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .section-title i {
+            color: var(--accent);
+            font-size: 1.5rem;
+        }
+
+        .section-subtitle {
+            color: var(--text-secondary);
+            font-size: 1rem;
+            margin-bottom: 50px;
+            padding-left: 45px;
+        }
+
+        .section-line {
+            width: 60px;
+            height: 3px;
+            background: var(--accent);
+            margin-bottom: 30px;
+            margin-left: 45px;
+        }
+
+        /* About Section */
+        .about {
+            background: var(--secondary);
+            border-radius: 10px;
+            padding: 60px;
+            margin-top: 20px;
+            border: 1px solid rgba(197, 160, 101, 0.1);
+        }
+
+        .about-content {
+            display: grid;
+            grid-template-columns: 1fr 2fr;
+            gap: 50px;
+            align-items: start;
+        }
+
+        .about-image {
+            position: relative;
+        }
+
+        .about-image-placeholder {
+            width: 100%;
+            aspect-ratio: 3/4;
+            background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: 2px solid var(--accent);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .about-image-placeholder::before {
+            content: '';
+            position: absolute;
+            top: 20px;
+            left: 20px;
+            right: -20px;
+            bottom: -20px;
+            border: 2px solid var(--accent);
+            border-radius: 10px;
+            z-index: -1;
+            opacity: 0.5;
+        }
+
+        .about-image-placeholder i {
+            font-size: 4rem;
+            color: var(--accent);
+            opacity: 0.5;
+        }
+
+        .about-text h3 {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 1.5rem;
+            color: var(--accent);
+            margin-bottom: 20px;
+        }
+
+        .about-text p {
+            color: var(--text-secondary);
+            margin-bottom: 20px;
+            line-height: 1.8;
+        }
+
+        .traits {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: 30px;
+        }
+
+        .trait-tag {
+            padding: 8px 20px;
+            background: rgba(197, 160, 101, 0.1);
+            border: 1px solid var(--accent);
+            border-radius: 20px;
+            color: var(--accent);
+            font-size: 0.85rem;
+            font-weight: 500;
+            transition: var(--transition);
+        }
+
+        .trait-tag:hover {
+            background: var(--accent);
+            color: var(--primary);
+            transform: translateY(-2px);
+        }
+
+        /* Timeline */
+        .timeline {
+            position: relative;
+            padding-left: 30px;
+        }
+
+        .timeline::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 0;
+            bottom: 0;
+            width: 2px;
+            background: linear-gradient(to bottom, var(--accent), transparent);
+        }
+
+        .timeline-year {
+            position: relative;
+            margin-bottom: 50px;
+        }
+
+        .timeline-year:last-child {
+            margin-bottom: 0;
+        }
+
+        .year-badge {
+            display: inline-block;
+            padding: 8px 25px;
+            background: var(--accent);
+            color: var(--primary);
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 700;
+            font-size: 1.1rem;
+            border-radius: 4px;
+            margin-bottom: 20px;
+            position: relative;
+            left: -15px;
+        }
+
+        .year-badge::before {
+            content: '';
+            position: absolute;
+            left: -23px;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 12px;
+            height: 12px;
+            background: var(--accent);
+            border-radius: 50%;
+            border: 3px solid var(--primary);
+        }
+
+        .achievement-list {
+            list-style: none;
+            padding-left: 20px;
+        }
+
+        .achievement-list li {
+            padding: 12px 20px;
+            margin-bottom: 10px;
+            background: rgba(17, 34, 64, 0.5);
+            border-left: 3px solid var(--accent);
+            border-radius: 0 8px 8px 0;
+            color: var(--text-secondary);
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .achievement-list li:hover {
+            background: rgba(197, 160, 101, 0.1);
+            transform: translateX(5px);
+            color: var(--text-primary);
+        }
+
+        .achievement-list li i {
+            color: var(--accent);
+            font-size: 0.9rem;
+        }
+
+        .achievement-list li .place {
+            color: var(--accent);
+            font-weight: 600;
+            margin-left: auto;
+            font-size: 0.85rem;
+            white-space: nowrap;
+        }
+
+        /* Leadership Cards */
+        .leadership-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 25px;
+        }
+
+        .leadership-card {
+            background: var(--secondary);
+            border: 1px solid rgba(197, 160, 101, 0.1);
+            border-radius: 10px;
+            padding: 35px 30px;
+            text-align: center;
+            transition: var(--transition);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .leadership-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 3px;
+            background: var(--accent);
+            transform: scaleX(0);
+            transition: var(--transition);
+        }
+
+        .leadership-card:hover::before {
+            transform: scaleX(1);
+        }
+
+        .leadership-card:hover {
+            transform: translateY(-5px);
+            border-color: rgba(197, 160, 101, 0.3);
+            box-shadow: 0 20px 40px -15px rgba(2, 12, 27, 0.7);
+        }
+
+        .leadership-icon {
+            width: 70px;
+            height: 70px;
+            background: rgba(197, 160, 101, 0.1);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 20px;
+            border: 2px solid var(--accent);
+            transition: var(--transition);
+        }
+
+        .leadership-card:hover .leadership-icon {
+            background: var(--accent);
+            transform: rotateY(360deg);
+        }
+
+        .leadership-icon i {
+            font-size: 1.8rem;
+            color: var(--accent);
+            transition: var(--transition);
+        }
+
+        .leadership-card:hover .leadership-icon i {
+            color: var(--primary);
+        }
+
+        .leadership-card h3 {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 1.1rem;
+            color: var(--white);
+            margin-bottom: 10px;
+            font-weight: 600;
+        }
+
+        .leadership-card .years {
+            color: var(--accent);
+            font-size: 0.9rem;
+            font-weight: 500;
+        }
+
+        /* Awards */
+        .awards-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 20px;
+            justify-content: center;
+        }
+
+        .award-badge {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 30px 25px;
+            background: var(--secondary);
+            border: 2px solid var(--accent);
+            border-radius: 15px;
+            min-width: 150px;
+            transition: var(--transition);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .award-badge::after {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(197, 160, 101, 0.1) 0%, transparent 70%);
+            opacity: 0;
+            transition: var(--transition);
+        }
+
+        .award-badge:hover::after {
+            opacity: 1;
+        }
+
+        .award-badge:hover {
+            transform: scale(1.05) translateY(-5px);
+            box-shadow: 0 15px 30px -10px rgba(197, 160, 101, 0.2);
+        }
+
+        .award-icon {
+            font-size: 2.5rem;
+            color: var(--accent);
+            margin-bottom: 15px;
+        }
+
+        .award-name {
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 600;
+            color: var(--white);
+            font-size: 1rem;
+            text-align: center;
+        }
+
+        /* Sports Section */
+        .sports-placeholder {
+            background: var(--secondary);
+            border: 2px dashed rgba(197, 160, 101, 0.3);
+            border-radius: 10px;
+            padding: 60px;
+            text-align: center;
+            color: var(--text-secondary);
+        }
+
+        .sports-placeholder i {
+            font-size: 3rem;
+            color: var(--accent);
+            margin-bottom: 20px;
+            opacity: 0.5;
+        }
+
+        .sports-placeholder h3 {
+            font-family: 'Montserrat', sans-serif;
+            color: var(--text-primary);
+            margin-bottom: 10px;
+        }
+
+        /* Contact Section */
+        .contact-wrapper {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 50px;
+        }
+
+        .contact-info {
+            display: flex;
+            flex-direction: column;
+            gap: 30px;
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            padding: 20px;
+            background: var(--secondary);
+            border-radius: 10px;
+            border: 1px solid rgba(197, 160, 101, 0.1);
+            transition: var(--transition);
+        }
+
+        .contact-item:hover {
+            border-color: var(--accent);
+            transform: translateX(5px);
+        }
+
+        .contact-item i {
+            width: 50px;
+            height: 50px;
+            background: rgba(197, 160, 101, 0.1);
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--accent);
+            font-size: 1.2rem;
+            flex-shrink: 0;
+        }
+
+        .contact-item h4 {
+            font-family: 'Montserrat', sans-serif;
+            color: var(--white);
+            font-size: 1rem;
+            margin-bottom: 5px;
+        }
+
+        .contact-item p {
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+        }
+
+        .social-links {
+            display: flex;
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .social-links a {
+            width: 45px;
+            height: 45px;
+            background: var(--secondary);
+            border: 1px solid var(--accent);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--accent);
+            font-size: 1.1rem;
+            transition: var(--transition);
+            text-decoration: none;
+        }
+
+        .social-links a:hover {
+            background: var(--accent);
+            color: var(--primary);
+            transform: translateY(-3px);
+        }
+
+        .contact-form {
+            background: var(--secondary);
+            padding: 40px;
+            border-radius: 10px;
+            border: 1px solid rgba(197, 160, 101, 0.1);
+        }
+
+        .form-group {
+            margin-bottom: 25px;
+        }
+
+        .form-group label {
+            display: block;
+            color: var(--text-primary);
+            font-size: 0.9rem;
+            margin-bottom: 8px;
+            font-weight: 500;
+        }
+
+        .form-group input,
+        .form-group textarea {
+            width: 100%;
+            padding: 12px 15px;
+            background: var(--primary);
+            border: 1px solid rgba(197, 160, 101, 0.2);
+            border-radius: 6px;
+            color: var(--text-primary);
+            font-family: 'Poppins', sans-serif;
+            font-size: 0.95rem;
+            transition: var(--transition);
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: var(--accent);
+            box-shadow: 0 0 0 3px rgba(197, 160, 101, 0.1);
+        }
+
+        .form-group textarea {
+            min-height: 120px;
+            resize: vertical;
+        }
+
+        .submit-btn {
+            width: 100%;
+            padding: 15px;
+            background: var(--accent);
+            color: var(--primary);
+            border: none;
+            border-radius: 6px;
+            font-family: 'Montserrat', sans-serif;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .submit-btn:hover {
+            background: var(--accent-light);
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px -10px rgba(197, 160, 101, 0.3);
+        }
+
+        /* Footer */
+        footer {
+            text-align: center;
+            padding: 40px;
+            background: var(--secondary);
+            border-top: 1px solid rgba(197, 160, 101, 0.1);
+        }
+
+        footer p {
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+        }
+
+        footer .heart {
+            color: var(--accent);
+        }
+
+        /* Animations */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes bounce {
+            0%, 20%, 50%, 80%, 100% {
+                transform: translateX(-50%) translateY(0);
+            }
+            40% {
+                transform: translateX(-50%) translateY(-10px);
+            }
+            60% {
+                transform: translateX(-50%) translateY(-5px);
+            }
+        }
+
+        .fade-in {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.6s ease-out, transform 0.6s ease-out;
+        }
+
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Responsive */
+        @media (max-width: 968px) {
+            .about-content,
+            .contact-wrapper {
+                grid-template-columns: 1fr;
+            }
+
+            .about {
+                padding: 40px 30px;
+            }
+
+            .nav-links {
+                display: none;
+                position: absolute;
+                top: 100%;
+                left: 0;
+                right: 0;
+                background: var(--primary);
+                flex-direction: column;
+                padding: 20px;
+                border-top: 1px solid rgba(197, 160, 101, 0.1);
+            }
+
+            .nav-links.active {
+                display: flex;
+            }
+
+            .mobile-menu-btn {
+                display: block;
+            }
+        }
+
+        @media (max-width: 768px) {
+            section {
+                padding: 60px 25px;
+            }
+
+            .navbar {
+                padding: 15px 25px;
+            }
+
+            .hero {
+                padding: 100px 25px 50px;
+            }
+
+            .about {
+                padding: 30px 20px;
+            }
+
+            .timeline {
+                padding-left: 20px;
+            }
+
+            .achievement-list li {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 5px;
+            }
+
+            .achievement-list li .place {
+                margin-left: 28px;
+            }
+
+            .contact-form {
+                padding: 25px;
+            }
+        }
+    </style>
 </head>
 <body>
     <!-- Navigation -->
     <nav class="navbar" id="navbar">
-        <div class="nav-container">
-            <a href="#" class="logo">
-                <span class="logo-icon"><i class="fas fa-heart"></i></span>
-                <span class="logo-text">Pramodya</span>
-            </a>
-            <ul class="nav-links" id="navLinks">
-                <li><a href="#home" class="nav-link active">Home</a></li>
-                <li><a href="#about" class="nav-link">About</a></li>
-                <li><a href="#projects" class="nav-link">Projects</a></li>
-                <li><a href="#impact" class="nav-link">Impact</a></li>
-                <li><a href="#gallery" class="nav-link">Gallery</a></li>
-                <li><a href="#skills" class="nav-link">Skills</a></li>
-                <li><a href="#contact" class="nav-link">Contact</a></li>
-            </ul>
-            <div class="nav-actions">
-                <button class="theme-toggle" id="themeToggle" aria-label="Toggle dark mode">
-                    <i class="fas fa-moon"></i>
-                </button>
-                <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Toggle menu">
-                    <span></span>
-                    <span></span>
-                    <span></span>
-                </button>
-            </div>
-        </div>
+        <a href="#" class="logo">PD.</a>
+        <ul class="nav-links" id="navLinks">
+            <li><a href="#home" class="active">Home</a></li>
+            <li><a href="#about">About</a></li>
+            <li><a href="#achievements">Achievements</a></li>
+            <li><a href="#leadership">Leadership</a></li>
+            <li><a href="#awards">Awards</a></li>
+            <li><a href="#sports">Sports</a></li>
+            <li><a href="#contact">Contact</a></li>
+        </ul>
+        <button class="mobile-menu-btn" id="mobileMenuBtn">
+            <i class="fas fa-bars"></i>
+        </button>
     </nav>
 
     <!-- Hero Section -->
     <section class="hero" id="home">
-        <div class="hero-bg">
-            <div class="hero-shape shape-1"></div>
-            <div class="hero-shape shape-2"></div>
-            <div class="hero-shape shape-3"></div>
-        </div>
         <div class="hero-content">
-            <div class="hero-text">
-                <div class="hero-badge">
-                    <i class="fas fa-star"></i>
-                    <span>Social Impact Leader</span>
-                </div>
-                <h1 class="hero-title">
-                    <span class="title-line">Pramodya</span>
-                    <span class="title-line highlight">Dilrangi</span>
-                </h1>
-                <p class="hero-subtitle">Passionate About Social Impact & Community Development</p>
-                <p class="hero-desc">Dedicated to creating meaningful change through community engagement, volunteer leadership, and sustainable social initiatives.</p>
-                <div class="hero-buttons">
-                    <a href="#projects" class="btn btn-primary">
-                        <span>Explore My Work</span>
-                        <i class="fas fa-arrow-right"></i>
-                    </a>
-                    <a href="#contact" class="btn btn-outline">
-                        <span>Get In Touch</span>
-                    </a>
-                </div>
-                <div class="hero-social">
-                    <a href="#" class="social-link" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
-                    <a href="#" class="social-link" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
-                    <a href="#" class="social-link" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
-                    <a href="#" class="social-link" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
-                </div>
-            </div>
-            <div class="hero-image">
-                <div class="image-frame">
-                    <div class="image-wrapper">
-                        <img src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?w=600&h=750&fit=crop&crop=face" alt="Pramodya Dilrangi" class="profile-img">
-                    </div>
-                    <div class="floating-card card-1">
-                        <i class="fas fa-users"></i>
-                        <div>
-                            <span class="card-number">500+</span>
-                            <span class="card-label">Lives Impacted</span>
-                        </div>
-                    </div>
-                    <div class="floating-card card-2">
-                        <i class="fas fa-hand-holding-heart"></i>
-                        <div>
-                            <span class="card-number">30+</span>
-                            <span class="card-label">Projects Led</span>
-                        </div>
-                    </div>
-                    <div class="floating-card card-3">
-                        <i class="fas fa-award"></i>
-                        <div>
-                            <span class="card-number">12</span>
-                            <span class="card-label">Awards Won</span>
-                        </div>
-                    </div>
-                </div>
-            </div>
+            <p class="hero-greeting">Hello, I am</p>
+            <h1 class="hero-name">Pramodya <span>Dilrangi</span></h1>
+            <p class="hero-tagline">Student Leader | Creative Writer | Academic Achiever</p>
+            <p class="hero-description">
+                A dedicated student with a passion for leadership, literature, and academic excellence. 
+                Committed to making a positive impact through creativity, discipline, and unwavering determination.
+            </p>
+            <a href="#achievements" class="cta-button">View My Achievements</a>
         </div>
         <div class="scroll-indicator">
-            <div class="mouse">
-                <div class="wheel"></div>
-            </div>
-            <span>Scroll to explore</span>
+            <i class="fas fa-chevron-down"></i>
         </div>
     </section>
 
     <!-- About Section -->
-    <section class="about section" id="about">
-        <div class="container">
-            <div class="section-header">
-                <span class="section-tag">About Me</span>
-                <h2 class="section-title">Driven by Purpose,<br>Powered by Community</h2>
-                <p class="section-desc">A passionate advocate for social change and community empowerment</p>
-            </div>
+    <section id="about">
+        <h2 class="section-title"><i class="fas fa-user-graduate"></i> About Me</h2>
+        <p class="section-subtitle">Get to know more about my journey and aspirations</p>
+        <div class="section-line"></div>
+        
+        <div class="about fade-in">
             <div class="about-content">
                 <div class="about-image">
-                    <div class="about-img-wrapper">
-                        <img src="https://images.unsplash.com/photo-1551836022-d5d88e9218df?w=500&h=650&fit=crop" alt="Community work" class="about-img">
-                        <div class="experience-badge">
-                            <span class="exp-number">5+</span>
-                            <span class="exp-text">Years of<br>Experience</span>
-                        </div>
+                    <div class="about-image-placeholder">
+                        <i class="fas fa-user"></i>
                     </div>
                 </div>
                 <div class="about-text">
-                    <h3>Building Bridges, Creating Change</h3>
-                    <p>Hello! I'm Pramodya Dilrangi, a dedicated social activist and community leader committed to making a tangible difference in people's lives. My journey in social service began with a simple belief: that collective action can transform communities.</p>
-                    <p>Over the years, I have led numerous initiatives focused on education, environmental sustainability, youth empowerment, and community welfare. I believe in the power of grassroots movements and the incredible potential of every individual to contribute to positive change.</p>
-                    <div class="about-values">
-                        <div class="value-item">
-                            <div class="value-icon"><i class="fas fa-bullseye"></i></div>
-                            <div class="value-content">
-                                <h4>Mission</h4>
-                                <p>To empower communities through sustainable development and inclusive leadership.</p>
-                            </div>
-                        </div>
-                        <div class="value-item">
-                            <div class="value-icon"><i class="fas fa-eye"></i></div>
-                            <div class="value-content">
-                                <h4>Vision</h4>
-                                <p>A world where every community thrives with equal opportunities and shared prosperity.</p>
-                            </div>
-                        </div>
-                    </div>
-                    <a href="#contact" class="btn btn-primary">
-                        <span>Work With Me</span>
-                        <i class="fas fa-arrow-right"></i>
-                    </a>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Projects Section -->
-    <section class="projects section" id="projects">
-        <div class="container">
-            <div class="section-header">
-                <span class="section-tag">My Projects</span>
-                <h2 class="section-title">Social Activities<br>& Community Projects</h2>
-                <p class="section-desc">Initiatives that have made a real difference in communities</p>
-            </div>
-            <div class="projects-grid">
-                <div class="project-card">
-                    <div class="project-image">
-                        <img src="https://images.unsplash.com/photo-1497486751825-1233686d5d80?w=600&h=400&fit=crop" alt="Youth Education Program">
-                        <div class="project-overlay">
-                            <button class="project-btn"><i class="fas fa-arrow-right"></i></button>
-                        </div>
-                    </div>
-                    <div class="project-content">
-                        <div class="project-meta">
-                            <span class="project-date"><i class="fas fa-calendar"></i> 2023 - Present</span>
-                            <span class="project-tag">Education</span>
-                        </div>
-                        <h3>Youth Education Program</h3>
-                        <p>Providing free tutoring and educational resources to underprivileged children, helping 200+ students improve their academic performance.</p>
-                        <div class="project-stats">
-                            <span><i class="fas fa-users"></i> 200+ Students</span>
-                            <span><i class="fas fa-map-marker-alt"></i> 5 Communities</span>
-                        </div>
-                    </div>
-                </div>
-                <div class="project-card">
-                    <div class="project-image">
-                        <img src="https://images.unsplash.com/photo-1542601906990-b4d3fb778b09?w=600&h=400&fit=crop" alt="Green Earth Initiative">
-                        <div class="project-overlay">
-                            <button class="project-btn"><i class="fas fa-arrow-right"></i></button>
-                        </div>
-                    </div>
-                    <div class="project-content">
-                        <div class="project-meta">
-                            <span class="project-date"><i class="fas fa-calendar"></i> 2022 - Present</span>
-                            <span class="project-tag">Environment</span>
-                        </div>
-                        <h3>Green Earth Initiative</h3>
-                        <p>Organized tree planting drives, waste management workshops, and environmental awareness campaigns across local neighborhoods.</p>
-                        <div class="project-stats">
-                            <span><i class="fas fa-tree"></i> 1,500+ Trees</span>
-                            <span><i class="fas fa-recycle"></i> 50+ Workshops</span>
-                        </div>
-                    </div>
-                </div>
-                <div class="project-card">
-                    <div class="project-image">
-                        <img src="https://images.unsplash.com/photo-1593113598332-cd288d649433?w=600&h=400&fit=crop" alt="Community Food Drive">
-                        <div class="project-overlay">
-                            <button class="project-btn"><i class="fas fa-arrow-right"></i></button>
-                        </div>
-                    </div>
-                    <div class="project-content">
-                        <div class="project-meta">
-                            <span class="project-date"><i class="fas fa-calendar"></i> 2021 - Present</span>
-                            <span class="project-tag">Welfare</span>
-                        </div>
-                        <h3>Community Food Drive</h3>
-                        <p>Monthly food distribution events serving vulnerable families, ensuring no one in the community goes hungry.</p>
-                        <div class="project-stats">
-                            <span><i class="fas fa-utensils"></i> 5,000+ Meals</span>
-                            <span><i class="fas fa-home"></i> 300+ Families</span>
-                        </div>
-                    </div>
-                </div>
-                <div class="project-card">
-                    <div class="project-image">
-                        <img src="https://images.unsplash.com/photo-1576091160550-2173dba999ef?w=600&h=400&fit=crop" alt="Health Awareness Campaign">
-                        <div class="project-overlay">
-                            <button class="project-btn"><i class="fas fa-arrow-right"></i></button>
-                        </div>
-                    </div>
-                    <div class="project-content">
-                        <div class="project-meta">
-                            <span class="project-date"><i class="fas fa-calendar"></i> 2023</span>
-                            <span class="project-tag">Health</span>
-                        </div>
-                        <h3>Health Awareness Campaign</h3>
-                        <p>Conducted health screenings, mental health workshops, and wellness programs for community members of all ages.</p>
-                        <div class="project-stats">
-                            <span><i class="fas fa-heartbeat"></i> 1,000+ Screened</span>
-                            <span><i class="fas fa-brain"></i> 25 Workshops</span>
-                        </div>
-                    </div>
-                </div>
-                <div class="project-card">
-                    <div class="project-image">
-                        <img src="https://images.unsplash.com/photo-1529390079861-591f7e1e37f8?w=600&h=400&fit=crop" alt="Women Empowerment">
-                        <div class="project-overlay">
-                            <button class="project-btn"><i class="fas fa-arrow-right"></i></button>
-                        </div>
-                    </div>
-                    <div class="project-content">
-                        <div class="project-meta">
-                            <span class="project-date"><i class="fas fa-calendar"></i> 2022 - 2024</span>
-                            <span class="project-tag">Empowerment</span>
-                        </div>
-                        <h3>Women Empowerment Network</h3>
-                        <p>Skill development workshops, mentorship programs, and entrepreneurship support for women in underserved communities.</p>
-                        <div class="project-stats">
-                            <span><i class="fas fa-female"></i> 150+ Women</span>
-                            <span><i class="fas fa-briefcase"></i> 30 Businesses</span>
-                        </div>
-                    </div>
-                </div>
-                <div class="project-card">
-                    <div class="project-image">
-                        <img src="https://images.unsplash.com/photo-1503676260728-1c00da094a0b?w=600&h=400&fit=crop" alt="Disaster Relief">
-                        <div class="project-overlay">
-                            <button class="project-btn"><i class="fas fa-arrow-right"></i></button>
-                        </div>
-                    </div>
-                    <div class="project-content">
-                        <div class="project-meta">
-                            <span class="project-date"><i class="fas fa-calendar"></i> 2024</span>
-                            <span class="project-tag">Relief</span>
-                        </div>
-                        <h3>Disaster Relief Operations</h3>
-                        <p>Rapid response team providing emergency supplies, shelter, and support to communities affected by natural disasters.</p>
-                        <div class="project-stats">
-                            <span><i class="fas fa-hands-helping"></i> 500+ Helped</span>
-                            <span><i class="fas fa-truck"></i> 20+ Operations</span>
-                        </div>
+                    <h3>Driven by Passion, Guided by Purpose</h3>
+                    <p>
+                        I am Pramodya Dilrangi, a student who believes in the power of knowledge, creativity, and leadership. 
+                        Throughout my academic journey, I have consistently strived for excellence in both curricular and extracurricular activities.
+                    </p>
+                    <p>
+                        My passion for Sinhala literature and language has earned me numerous accolades at zonal, provincial, and national levels. 
+                        As a student leader, I have had the privilege of serving my school community in various capacities, 
+                        developing skills in communication, organization, and teamwork.
+                    </p>
+                    <p>
+                        I am committed to continuous growth, embracing challenges as opportunities to learn and inspire others 
+                        along the way.
+                    </p>
+                    <div class="traits">
+                        <span class="trait-tag">Leadership</span>
+                        <span class="trait-tag">Creative Writing</span>
+                        <span class="trait-tag">Academic Excellence</span>
+                        <span class="trait-tag">Public Speaking</span>
+                        <span class="trait-tag">Teamwork</span>
+                        <span class="trait-tag">Discipline</span>
                     </div>
                 </div>
             </div>
         </div>
     </section>
 
-    <!-- Impact Section -->
-    <section class="impact section" id="impact">
-        <div class="container">
-            <div class="section-header">
-                <span class="section-tag">Our Impact</span>
-                <h2 class="section-title">Numbers That<br>Tell Our Story</h2>
-                <p class="section-desc">Measurable outcomes from years of dedicated community service</p>
+    <!-- Academic Achievements -->
+    <section id="achievements">
+        <h2 class="section-title"><i class="fas fa-trophy"></i> Academic Achievements</h2>
+        <p class="section-subtitle">A timeline of my academic accomplishments and recognitions</p>
+        <div class="section-line"></div>
+
+        <div class="timeline fade-in">
+            <div class="timeline-year">
+                <span class="year-badge">2014</span>
+                <ul class="achievement-list">
+                    <li><i class="fas fa-medal"></i> භාෂා භාවිතය හා අවබෝධය – ප්‍රථම ස්ථානය <span class="place">(කලාප)</span></li>
+                    <li><i class="fas fa-medal"></i> මාතෘකානුකූල කාව්‍ය රචනා – ප්‍රථම ස්ථානය <span class="place">(කලාප)</span></li>
+                    <li><i class="fas fa-medal"></i> සමාජ විද්‍යාව – ප්‍රථම ස්ථානය <span class="place">(කලාප)</span></li>
+                </ul>
             </div>
-            <div class="impact-grid">
-                <div class="impact-card">
-                    <div class="impact-icon">
-                        <i class="fas fa-users"></i>
-                    </div>
-                    <div class="impact-number" data-target="5000">0</div>
-                    <div class="impact-label">People Helped</div>
-                    <div class="impact-bar">
-                        <div class="impact-progress" style="width: 85%"></div>
-                    </div>
-                </div>
-                <div class="impact-card">
-                    <div class="impact-icon">
-                        <i class="fas fa-calendar-check"></i>
-                    </div>
-                    <div class="impact-number" data-target="120">0</div>
-                    <div class="impact-label">Events Organized</div>
-                    <div class="impact-bar">
-                        <div class="impact-progress" style="width: 75%"></div>
-                    </div>
-                </div>
-                <div class="impact-card">
-                    <div class="impact-icon">
-                        <i class="fas fa-hand-holding-heart"></i>
-                    </div>
-                    <div class="impact-number" data-target="35">0</div>
-                    <div class="impact-label">Projects Completed</div>
-                    <div class="impact-bar">
-                        <div class="impact-progress" style="width: 90%"></div>
-                    </div>
-                </div>
-                <div class="impact-card">
-                    <div class="impact-icon">
-                        <i class="fas fa-user-friends"></i>
-                    </div>
-                    <div class="impact-number" data-target="250">0</div>
-                    <div class="impact-label">Volunteers Mobilized</div>
-                    <div class="impact-bar">
-                        <div class="impact-progress" style="width: 70%"></div>
-                    </div>
-                </div>
-                <div class="impact-card">
-                    <div class="impact-icon">
-                        <i class="fas fa-award"></i>
-                    </div>
-                    <div class="impact-number" data-target="15">0</div>
-                    <div class="impact-label">Awards Received</div>
-                    <div class="impact-bar">
-                        <div class="impact-progress" style="width: 60%"></div>
-                    </div>
-                </div>
-                <div class="impact-card">
-                    <div class="impact-icon">
-                        <i class="fas fa-globe-asia"></i>
-                    </div>
-                    <div class="impact-number" data-target="12">0</div>
-                    <div class="impact-label">Communities Served</div>
-                    <div class="impact-bar">
-                        <div class="impact-progress" style="width: 80%"></div>
-                    </div>
-                </div>
+
+            <div class="timeline-year">
+                <span class="year-badge">2015</span>
+                <ul class="achievement-list">
+                    <li><i class="fas fa-medal"></i> භාෂා භාවිතය හා අවබෝධය – ප්‍රථම ස්ථානය <span class="place">(කලාප)</span></li>
+                    <li><i class="fas fa-medal"></i> පද්‍ය නිර්මාණය හා අවබෝධය – දෙවන ස්ථානය <span class="place">(කලාප)</span></li>
+                    <li><i class="fas fa-medal"></i> සාහිත්‍ය දැනුම මිනුම – තෙවන ස්ථානය <span class="place">(කලාප)</span></li>
+                    <li><i class="fas fa-medal"></i> සමාජ විද්‍යාව – ප්‍රථම ස්ථානය <span class="place">(කලාප)</span></li>
+                </ul>
+            </div>
+
+            <div class="timeline-year">
+                <span class="year-badge">2016</span>
+                <ul class="achievement-list">
+                    <li><i class="fas fa-medal"></i> භාෂා භාවිතය හා අවබෝධය – ප්‍රථම ස්ථානය <span class="place">(කලාප)</span></li>
+                    <li><i class="fas fa-medal"></i> පද්‍ය නිර්මාණය හා අවබෝධය – දෙවන ස්ථානය <span class="place">(කලාප)</span></li>
+                    <li><i class="fas fa-medal"></i> පද්‍ය නිර්මාණය හා අවබෝධය – දෙවන ස්ථානය <span class="place">(පළාත්)</span></li>
+                    <li><i class="fas fa-medal"></i> පද්‍ය නිර්මාණය හා අවබෝධය – සමස්ත ලංකා කුසලතා <span class="place">(ජාතික)</span></li>
+                </ul>
+            </div>
+
+            <div class="timeline-year">
+                <span class="year-badge">2017</span>
+                <ul class="achievement-list">
+                    <li><i class="fas fa-medal"></i> භාෂා භාවිතය හා අවබෝධය – තෙවන ස්ථානය <span class="place">(කලාප)</span></li>
+                    <li><i class="fas fa-medal"></i> ගද්‍ය රචනා හා ප්‍රායෝගික ලේඛන – තෙවන ස්ථානය <span class="place">(කලාප)</span></li>
+                    <li><i class="fas fa-medal"></i> සමාජ විද්‍යාව – තෙවන ස්ථානය <span class="place">(කලාප)</span></li>
+                </ul>
+            </div>
+
+            <div class="timeline-year">
+                <span class="year-badge">2018</span>
+                <ul class="achievement-list">
+                    <li><i class="fas fa-medal"></i> ගද්‍ය රචනා හා ප්‍රායෝගික ලේඛන – තෙවන ස්ථානය <span class="place">(කලාප)</span></li>
+                    <li><i class="fas fa-medal"></i> සමාජ විද්‍යාව – ප්‍රථම ස්ථානය <span class="place">(කලාප)</span></li>
+                    <li><i class="fas fa-medal"></i> ප්‍රාදේශීය සාහිත්‍ය තරඟාවලිය (ගද්‍ය) – දෙවන ස්ථානය <span class="place">(කනිෂ්ඨ)</span></li>
+                </ul>
+            </div>
+
+            <div class="timeline-year">
+                <span class="year-badge">2019</span>
+                <ul class="achievement-list">
+                    <li><i class="fas fa-medal"></i> පද්‍ය නිර්මාණය හා අවබෝධය – ප්‍රථම ස්ථානය <span class="place">(කලාප)</span></li>
+                    <li><i class="fas fa-medal"></i> ගද්‍ය රචනා හා ප්‍රායෝගික ලේඛන – ප්‍රථම ස්ථානය <span class="place">(කලාප)</span></li>
+                    <li><i class="fas fa-medal"></i> ප්‍රාදේශීය සාහිත්‍ය තරඟාවලිය (ගද්‍ය) – ප්‍රථම ස්ථානය <span class="place">(කනිෂ්ඨ)</span></li>
+                </ul>
             </div>
         </div>
     </section>
 
-    <!-- Gallery Section -->
-    <section class="gallery section" id="gallery">
-        <div class="container">
-            <div class="section-header">
-                <span class="section-tag">Gallery</span>
-                <h2 class="section-title">Moments of<br>Impact</h2>
-                <p class="section-desc">Capturing the journey of community service and social change</p>
+    <!-- Leadership Section -->
+    <section id="leadership">
+        <h2 class="section-title"><i class="fas fa-star"></i> Leadership & Experience</h2>
+        <p class="section-subtitle">Roles and responsibilities that shaped my leadership journey</p>
+        <div class="section-line"></div>
+
+        <div class="leadership-grid fade-in">
+            <div class="leadership-card">
+                <div class="leadership-icon">
+                    <i class="fas fa-crown"></i>
+                </div>
+                <h3>පාසල් ශිෂ්‍ය නායිකාව</h3>
+                <p class="years">2014, 2016, 2017, 2018</p>
             </div>
-            <div class="gallery-grid">
-                <div class="gallery-item large">
-                    <img src="https://images.unsplash.com/photo-1488521787991-ed7bbaae773c?w=800&h=600&fit=crop" alt="Community gathering">
-                    <div class="gallery-overlay">
-                        <div class="gallery-info">
-                            <h4>Community Gathering</h4>
-                            <p>Annual community meetup bringing together 300+ residents</p>
-                        </div>
-                        <button class="gallery-zoom"><i class="fas fa-expand"></i></button>
-                    </div>
+
+            <div class="leadership-card">
+                <div class="leadership-icon">
+                    <i class="fas fa-gem"></i>
                 </div>
-                <div class="gallery-item">
-                    <img src="https://images.unsplash.com/photo-1559027615-cd4628902d4a?w=400&h=300&fit=crop" alt="Volunteer work">
-                    <div class="gallery-overlay">
-                        <div class="gallery-info">
-                            <h4>Volunteer Day</h4>
-                            <p>Team building and service</p>
-                        </div>
-                        <button class="gallery-zoom"><i class="fas fa-expand"></i></button>
-                    </div>
+                <h3>ප්‍රධාන ශිෂ්‍ය නායිකා</h3>
+                <p class="years">2019</p>
+            </div>
+
+            <div class="leadership-card">
+                <div class="leadership-icon">
+                    <i class="fas fa-leaf"></i>
                 </div>
-                <div class="gallery-item">
-                    <img src="https://images.unsplash.com/photo-1469571486292-0ba58a3f068b?w=400&h=300&fit=crop" alt="Education program">
-                    <div class="gallery-overlay">
-                        <div class="gallery-info">
-                            <h4>Education Program</h4>
-                            <p>Teaching the next generation</p>
-                        </div>
-                        <button class="gallery-zoom"><i class="fas fa-expand"></i></button>
-                    </div>
+                <h3>පාසල් පරිසර නියමු කණ්ඩායම් නායිකා</h3>
+                <p class="years">School Environmental Pioneer Leader</p>
+            </div>
+
+            <div class="leadership-card">
+                <div class="leadership-icon">
+                    <i class="fas fa-users"></i>
                 </div>
-                <div class="gallery-item">
-                    <img src="https://images.unsplash.com/photo-1531206715517-5c0ba140b2b8?w=400&h=300&fit=crop" alt="Team meeting">
-                    <div class="gallery-overlay">
-                        <div class="gallery-info">
-                            <h4>Planning Session</h4>
-                            <p>Strategic community planning</p>
-                        </div>
-                        <button class="gallery-zoom"><i class="fas fa-expand"></i></button>
-                    </div>
+                <h3>පන්ති නායිකා</h3>
+                <p class="years">Class Leader</p>
+            </div>
+
+            <div class="leadership-card">
+                <div class="leadership-icon">
+                    <i class="fas fa-praying-hands"></i>
                 </div>
-                <div class="gallery-item">
-                    <img src="https://images.unsplash.com/photo-1559027615-cd4628902d4a?w=400&h=300&fit=crop" alt="Food distribution">
-                    <div class="gallery-overlay">
-                        <div class="gallery-info">
-                            <h4>Food Distribution</h4>
-                            <p>Serving the community</p>
-                        </div>
-                        <button class="gallery-zoom"><i class="fas fa-expand"></i></button>
-                    </div>
-                </div>
-                <div class="gallery-item wide">
-                    <img src="https://images.unsplash.com/photo-1529156069898-49953e39b3ac?w=800&h=400&fit=crop" alt="Group photo">
-                    <div class="gallery-overlay">
-                        <div class="gallery-info">
-                            <h4>Team Celebration</h4>
-                            <p>Celebrating our achievements together</p>
-                        </div>
-                        <button class="gallery-zoom"><i class="fas fa-expand"></i></button>
-                    </div>
-                </div>
-                <div class="gallery-item">
-                    <img src="https://images.unsplash.com/photo-1559027615-cd4628902d4a?w=400&h=300&fit=crop" alt="Tree planting">
-                    <div class="gallery-overlay">
-                        <div class="gallery-info">
-                            <h4>Tree Planting</h4>
-                            <p>Green Earth Initiative</p>
-                        </div>
-                        <button class="gallery-zoom"><i class="fas fa-expand"></i></button>
-                    </div>
-                </div>
-                <div class="gallery-item">
-                    <img src="https://images.unsplash.com/photo-1577896851231-70ef18881754?w=400&h=300&fit=crop" alt="Workshop">
-                    <div class="gallery-overlay">
-                        <div class="gallery-info">
-                            <h4>Skills Workshop</h4>
-                            <p>Empowering through education</p>
-                        </div>
-                        <button class="gallery-zoom"><i class="fas fa-expand"></i></button>
-                    </div>
-                </div>
+                <h3>දහම් පාසල් උප ප්‍රධාන ශිෂ්‍ය නායිකා</h3>
+                <p class="years">2018 – 2019</p>
             </div>
         </div>
     </section>
 
-    <!-- Lightbox -->
-    <div class="lightbox" id="lightbox">
-        <button class="lightbox-close" id="lightboxClose"><i class="fas fa-times"></i></button>
-        <button class="lightbox-nav lightbox-prev" id="lightboxPrev"><i class="fas fa-chevron-left"></i></button>
-        <button class="lightbox-nav lightbox-next" id="lightboxNext"><i class="fas fa-chevron-right"></i></button>
-        <div class="lightbox-content">
-            <img src="" alt="Gallery image" id="lightboxImg">
-            <div class="lightbox-caption" id="lightboxCaption"></div>
-        </div>
-    </div>
+    <!-- Awards Section -->
+    <section id="awards">
+        <h2 class="section-title"><i class="fas fa-award"></i> Awards & Certifications</h2>
+        <p class="section-subtitle">Badges and recognitions earned throughout my journey</p>
+        <div class="section-line"></div>
 
-    <!-- Skills Section -->
-    <section class="skills section" id="skills">
-        <div class="container">
-            <div class="section-header">
-                <span class="section-tag">My Skills</span>
-                <h2 class="section-title">Strengths &<br>Capabilities</h2>
-                <p class="section-desc">Core competencies that drive successful community initiatives</p>
+        <div class="awards-container fade-in">
+            <div class="award-badge">
+                <i class="fas fa-seedling award-icon"></i>
+                <span class="award-name">තුරුලතා</span>
             </div>
-            <div class="skills-content">
-                <div class="skills-main">
-                    <div class="skill-card">
-                        <div class="skill-header">
-                            <div class="skill-icon"><i class="fas fa-comments"></i></div>
-                            <div class="skill-info">
-                                <h4>Communication</h4>
-                                <span class="skill-percent">95%</span>
-                            </div>
-                        </div>
-                        <div class="skill-bar">
-                            <div class="skill-progress" data-width="95%"></div>
-                        </div>
-                        <p>Effective public speaking, interpersonal communication, and community outreach.</p>
-                    </div>
-                    <div class="skill-card">
-                        <div class="skill-header">
-                            <div class="skill-icon"><i class="fas fa-chess-king"></i></div>
-                            <div class="skill-info">
-                                <h4>Leadership</h4>
-                                <span class="skill-percent">92%</span>
-                            </div>
-                        </div>
-                        <div class="skill-bar">
-                            <div class="skill-progress" data-width="92%"></div>
-                        </div>
-                        <p>Leading diverse teams, strategic planning, and inspiring collective action.</p>
-                    </div>
-                    <div class="skill-card">
-                        <div class="skill-header">
-                            <div class="skill-icon"><i class="fas fa-people-group"></i></div>
-                            <div class="skill-info">
-                                <h4>Teamwork</h4>
-                                <span class="skill-percent">90%</span>
-                            </div>
-                        </div>
-                        <div class="skill-bar">
-                            <div class="skill-progress" data-width="90%"></div>
-                        </div>
-                        <p>Collaborative problem-solving, conflict resolution, and team coordination.</p>
-                    </div>
-                    <div class="skill-card">
-                        <div class="skill-header">
-                            <div class="skill-icon"><i class="fas fa-calendar-days"></i></div>
-                            <div class="skill-info">
-                                <h4>Event Organizing</h4>
-                                <span class="skill-percent">88%</span>
-                            </div>
-                        </div>
-                        <div class="skill-bar">
-                            <div class="skill-progress" data-width="88%"></div>
-                        </div>
-                        <p>Planning and executing large-scale community events and programs.</p>
-                    </div>
-                    <div class="skill-card">
-                        <div class="skill-header">
-                            <div class="skill-icon"><i class="fas fa-lightbulb"></i></div>
-                            <div class="skill-info">
-                                <h4>Problem Solving</h4>
-                                <span class="skill-percent">87%</span>
-                            </div>
-                        </div>
-                        <div class="skill-bar">
-                            <div class="skill-progress" data-width="87%"></div>
-                        </div>
-                        <p>Analytical thinking, creative solutions, and resource management.</p>
-                    </div>
-                    <div class="skill-card">
-                        <div class="skill-header">
-                            <div class="skill-icon"><i class="fas fa-handshake"></i></div>
-                            <div class="skill-info">
-                                <h4>Networking</h4>
-                                <span class="skill-percent">85%</span>
-                            </div>
-                        </div>
-                        <div class="skill-bar">
-                            <div class="skill-progress" data-width="85%"></div>
-                        </div>
-                        <p>Building partnerships, stakeholder engagement, and community relations.</p>
-                    </div>
-                </div>
-                <div class="skills-visual">
-                    <div class="skills-radar">
-                        <div class="radar-container">
-                            <svg viewBox="0 0 300 300" class="radar-svg">
-                                <polygon class="radar-grid" points="150,30 260,90 260,210 150,270 40,210 40,90"/>
-                                <polygon class="radar-grid" points="150,60 230,105 230,195 150,240 70,195 70,105"/>
-                                <polygon class="radar-grid" points="150,90 200,120 200,180 150,210 100,180 100,120"/>
-                                <polygon class="radar-grid" points="150,120 170,135 170,165 150,180 130,165 130,135"/>
-                                <line class="radar-axis" x1="150" y1="30" x2="150" y2="270"/>
-                                <line class="radar-axis" x1="40" y1="90" x2="260" y2="210"/>
-                                <line class="radar-axis" x1="260" y1="90" x2="40" y2="210"/>
-                                <polygon class="radar-fill" points="150,42 248,96 248,204 150,258 52,204 52,96"/>
-                                <circle class="radar-point" cx="150" cy="42" r="4"/>
-                                <circle class="radar-point" cx="248" cy="96" r="4"/>
-                                <circle class="radar-point" cx="248" cy="204" r="4"/>
-                                <circle class="radar-point" cx="150" cy="258" r="4"/>
-                                <circle class="radar-point" cx="52" cy="204" r="4"/>
-                                <circle class="radar-point" cx="52" cy="96" r="4"/>
-                            </svg>
-                            <div class="radar-labels">
-                                <span class="radar-label" style="top: 5%; left: 50%;">Communication</span>
-                                <span class="radar-label" style="top: 25%; right: 0%;">Leadership</span>
-                                <span class="radar-label" style="bottom: 25%; right: 0%;">Teamwork</span>
-                                <span class="radar-label" style="bottom: 5%; left: 50%;">Events</span>
-                                <span class="radar-label" style="bottom: 25%; left: 0%;">Problem Solving</span>
-                                <span class="radar-label" style="top: 25%; left: 0%;">Networking</span>
-                            </div>
-                        </div>
-                    </div>
-                </div>
+            <div class="award-badge">
+                <i class="fas fa-dove award-icon"></i>
+                <span class="award-name">විහඟ</span>
             </div>
+            <div class="award-badge">
+                <i class="fas fa-tree award-icon"></i>
+                <span class="award-name">පරිසර නියමු</span>
+            </div>
+            <div class="award-badge">
+                <i class="fas fa-leaf award-icon"></i>
+                <span class="award-name">හරිත වර්ණ</span>
+            </div>
+            <div class="award-badge">
+                <i class="fas fa-crown award-icon"></i>
+                <span class="award-name">රජත පදක්කම්</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- Sports Section -->
+    <section id="sports">
+        <h2 class="section-title"><i class="fas fa-running"></i> Sports Achievements</h2>
+        <p class="section-subtitle">Athletic accomplishments and sporting endeavors</p>
+        <div class="section-line"></div>
+
+        <div class="sports-placeholder fade-in">
+            <i class="fas fa-trophy"></i>
+            <h3>Sports Achievements</h3>
+            <p>This section is reserved for future sports accomplishments. Stay tuned for updates!</p>
         </div>
     </section>
 
     <!-- Contact Section -->
-    <section class="contact section" id="contact">
-        <div class="container">
-            <div class="section-header">
-                <span class="section-tag">Contact</span>
-                <h2 class="section-title">Let's Work<br>Together</h2>
-                <p class="section-desc">Have a project in mind? Let's create impact together.</p>
+    <section id="contact">
+        <h2 class="section-title"><i class="fas fa-envelope"></i> Get In Touch</h2>
+        <p class="section-subtitle">Feel free to reach out for collaborations or inquiries</p>
+        <div class="section-line"></div>
+
+        <div class="contact-wrapper fade-in">
+            <div class="contact-info">
+                <div class="contact-item">
+                    <i class="fas fa-envelope"></i>
+                    <div>
+                        <h4>Email</h4>
+                        <p>pramodya.dilrangi@email.com</p>
+                    </div>
+                </div>
+                <div class="contact-item">
+                    <i class="fas fa-phone"></i>
+                    <div>
+                        <h4>Phone</h4>
+                        <p>+94 XX XXX XXXX</p>
+                    </div>
+                </div>
+                <div class="contact-item">
+                    <i class="fas fa-map-marker-alt"></i>
+                    <div>
+                        <h4>Location</h4>
+                        <p>Sri Lanka</p>
+                    </div>
+                </div>
+                <div class="social-links">
+                    <a href="#" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+                    <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                    <a href="#" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+                </div>
             </div>
-            <div class="contact-content">
-                <div class="contact-info">
-                    <div class="contact-card">
-                        <div class="contact-icon"><i class="fas fa-envelope"></i></div>
-                        <div class="contact-details">
-                            <h4>Email</h4>
-                            <p>pramodya@example.com</p>
-                        </div>
+
+            <div class="contact-form">
+                <form onsubmit="event.preventDefault(); alert('Thank you for your message! This is a demo form.');">
+                    <div class="form-group">
+                        <label for="name">Your Name</label>
+                        <input type="text" id="name" name="name" placeholder="Enter your name" required>
                     </div>
-                    <div class="contact-card">
-                        <div class="contact-icon"><i class="fas fa-phone"></i></div>
-                        <div class="contact-details">
-                            <h4>Phone</h4>
-                            <p>+1 (555) 123-4567</p>
-                        </div>
+                    <div class="form-group">
+                        <label for="email">Your Email</label>
+                        <input type="email" id="email" name="email" placeholder="Enter your email" required>
                     </div>
-                    <div class="contact-card">
-                        <div class="contact-icon"><i class="fas fa-location-dot"></i></div>
-                        <div class="contact-details">
-                            <h4>Location</h4>
-                            <p>Colombo, Sri Lanka</p>
-                        </div>
+                    <div class="form-group">
+                        <label for="subject">Subject</label>
+                        <input type="text" id="subject" name="subject" placeholder="Enter subject">
                     </div>
-                    <div class="contact-social">
-                        <h4>Follow Me</h4>
-                        <div class="social-links">
-                            <a href="#" class="social-link" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
-                            <a href="#" class="social-link" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
-                            <a href="#" class="social-link" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
-                            <a href="#" class="social-link" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
-                            <a href="#" class="social-link" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
-                        </div>
+                    <div class="form-group">
+                        <label for="message">Message</label>
+                        <textarea id="message" name="message" placeholder="Write your message here..." required></textarea>
                     </div>
-                </div>
-                <div class="contact-form-wrapper">
-                    <form class="contact-form" id="contactForm">
-                        <div class="form-row">
-                            <div class="form-group">
-                                <label for="name">Your Name</label>
-                                <input type="text" id="name" name="name" placeholder="John Doe" required>
-                                <i class="fas fa-user"></i>
-                            </div>
-                            <div class="form-group">
-                                <label for="email">Your Email</label>
-                                <input type="email" id="email" name="email" placeholder="john@example.com" required>
-                                <i class="fas fa-envelope"></i>
-                            </div>
-                        </div>
-                        <div class="form-group">
-                            <label for="subject">Subject</label>
-                            <input type="text" id="subject" name="subject" placeholder="Project Collaboration">
-                            <i class="fas fa-tag"></i>
-                        </div>
-                        <div class="form-group">
-                            <label for="message">Your Message</label>
-                            <textarea id="message" name="message" rows="5" placeholder="Tell me about your project..." required></textarea>
-                            <i class="fas fa-message"></i>
-                        </div>
-                        <button type="submit" class="btn btn-primary btn-full">
-                            <span>Send Message</span>
-                            <i class="fas fa-paper-plane"></i>
-                        </button>
-                    </form>
-                </div>
+                    <button type="submit" class="submit-btn">Send Message</button>
+                </form>
             </div>
         </div>
     </section>
 
     <!-- Footer -->
-    <footer class="footer">
-        <div class="footer-top">
-            <div class="container">
-                <div class="footer-content">
-                    <div class="footer-brand">
-                        <a href="#" class="footer-logo">
-                            <span class="logo-icon"><i class="fas fa-heart"></i></span>
-                            <span class="logo-text">Pramodya</span>
-                        </a>
-                        <p>Dedicated to creating meaningful change through community engagement and social impact initiatives.</p>
-                        <div class="footer-social">
-                            <a href="#" class="social-link" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
-                            <a href="#" class="social-link" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
-                            <a href="#" class="social-link" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
-                            <a href="#" class="social-link" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
-                        </div>
-                    </div>
-                    <div class="footer-links">
-                        <h4>Quick Links</h4>
-                        <ul>
-                            <li><a href="#home">Home</a></li>
-                            <li><a href="#about">About</a></li>
-                            <li><a href="#projects">Projects</a></li>
-                            <li><a href="#impact">Impact</a></li>
-                            <li><a href="#gallery">Gallery</a></li>
-                            <li><a href="#contact">Contact</a></li>
-                        </ul>
-                    </div>
-                    <div class="footer-links">
-                        <h4>Services</h4>
-                        <ul>
-                            <li><a href="#">Community Development</a></li>
-                            <li><a href="#">Event Management</a></li>
-                            <li><a href="#">Youth Programs</a></li>
-                            <li><a href="#">Volunteer Training</a></li>
-                            <li><a href="#">Social Consulting</a></li>
-                        </ul>
-                    </div>
-                    <div class="footer-newsletter">
-                        <h4>Newsletter</h4>
-                        <p>Subscribe to stay updated with our latest projects and community news.</p>
-                        <form class="newsletter-form" id="newsletterForm">
-                            <input type="email" placeholder="Your email address" required>
-                            <button type="submit"><i class="fas fa-arrow-right"></i></button>
-                        </form>
-                    </div>
-                </div>
-            </div>
-        </div>
-        <div class="footer-bottom">
-            <div class="container">
-                <p>&copy; 2024 Pramodya Dilrangi. All rights reserved.</p>
-                <p>Made with <i class="fas fa-heart"></i> for the community</p>
-            </div>
-        </div>
+    <footer>
+        <p> Designed with <span class="heart"><i class="fas fa-heart"></i></span> by Pramodya Dilrangi</p>
+        <p style="margin-top: 10px; font-size: 0.8rem;"> All Rights Reserved.</p>
     </footer>
 
-    <!-- Back to Top -->
-    <button class="back-to-top" id="backToTop" aria-label="Back to top">
-        <i class="fas fa-arrow-up"></i>
-    </button>
+    <script>
+        // Navbar scroll effect
+        const navbar = document.getElementById('navbar');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 50) {
+                navbar.classList.add('scrolled');
+            } else {
+                navbar.classList.remove('scrolled');
+            }
+        });
 
-    <!-- Toast Notification -->
-    <div class="toast" id="toast">
-        <div class="toast-icon"><i class="fas fa-check-circle"></i></div>
-        <div class="toast-message">Message sent successfully!</div>
-    </div>
+        // Mobile menu toggle
+        const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+        const navLinks = document.getElementById('navLinks');
+        mobileMenuBtn.addEventListener('click', () => {
+            navLinks.classList.toggle('active');
+        });
 
-    <script src="script.js"></script>
+        // Close mobile menu on link click
+        document.querySelectorAll('.nav-links a').forEach(link => {
+            link.addEventListener('click', () => {
+                navLinks.classList.remove('active');
+            });
+        });
+
+        // Active nav link on scroll
+        const sections = document.querySelectorAll('section[id]');
+        window.addEventListener('scroll', () => {
+            let current = '';
+            sections.forEach(section => {
+                const sectionTop = section.offsetTop;
+                const sectionHeight = section.clientHeight;
+                if (scrollY >= sectionTop - 200) {
+                    current = section.getAttribute('id');
+                }
+            });
+
+            document.querySelectorAll('.nav-links a').forEach(link => {
+                link.classList.remove('active');
+                if (link.getAttribute('href') === '#' + current) {
+                    link.classList.add('active');
+                }
+            });
+        });
+
+        // Fade in animation on scroll
+        const fadeElements = document.querySelectorAll('.fade-in');
+        const fadeObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, { threshold: 0.1 });
+
+        fadeElements.forEach(el => fadeObserver.observe(el));
+    </script>
 </body>
 </html>'''
 
-with open('/mnt/agents/output/index.html', 'w', encoding='utf-8') as f:
-    f.write(html_code)
+with open('/mnt/agents/output/pramodya_dilrangi_portfolio.html', 'w', encoding='utf-8') as f:
+    f.write(html_content)
 
-print("index.html created successfully!")
-print(f"File size: {len(html_code)} characters")
+print("Portfolio website generated successfully!")
+print(f"File saved to: /mnt/agents/output/pramodya_dilrangi_portfolio.html")
